@@ -18,11 +18,11 @@ export default function CertificationsSection({ lang }) {
               <span className={`cert-status ${cert.done ? 'done' : 'progress'}`}>
                 {cert.status[lang]}
               </span>
-              <div style={{ fontWeight: 700, fontSize: '0.96rem', display: 'flex', gap: '0.45rem', alignItems: 'flex-start' }}>
-                <Award size={17} style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '3px' }} />
+              <div className="cert-name-row">
+                <Award size={17} className="cert-icon" />
                 <span>{cert.name}</span>
               </div>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>{cert.issuer}</div>
+              <div className="cert-issuer">{cert.issuer}</div>
             </div>
           ))}
         </div>

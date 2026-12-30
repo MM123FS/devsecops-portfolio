@@ -7,7 +7,7 @@ Self-hosted personal portfolio designed and operated as a production-like DevSec
 ```text
 portfolio/
 ├── app/                   # Phase 1: React + Vite bilingual portfolio (compiles to static assets)
-├── docker/                # Phase 2: Multi-stage hardened non-root Nginx container (upcoming)
+├── docker/                # Phase 2: Multi-stage hardened non-root Nginx container + compose.yaml
 ├── k8s/                   # Phase 3: k3s manifests with SecurityContext & NetworkPolicy (upcoming)
 ├── terraform/             # Phase 3: VPS + SSH + default-deny firewall IaC (upcoming)
 ├── .github/workflows/     # DevSecOps CI/CD pipeline (Gitleaks, Semgrep, Trivy, OWASP ZAP)
@@ -22,12 +22,19 @@ Runs on every push and pull request targeting `main`:
 2. **Semgrep (SAST)** — Static security analysis on `app/src`.
 3. **npm audit & Vite Build** — Checks dependency vulnerabilities (`--audit-level=high`) and compiles `app/dist`.
 4. **Trivy (FS & IaC)** — Scans lockfiles, Dockerfiles, Terraform, and Kubernetes manifests for CVEs and misconfigurations.
-5. **OWASP ZAP (DAST)** — Runs a baseline dynamic scan against the built site and uploads `zap-baseline-report.html`.
+5. **Container Hardening, Trivy Image & OWASP ZAP (DAST)** — Builds the hardened non-root Nginx image, scans it with Trivy, verifies runtime hardening (UID `101`, read-only FS, headers, `405` on `POST`, `404` on `/.env`), and runs OWASP ZAP against the running container.
 
 ## Local Preview
 
+### Option A — Dev server (Phase 1)
 ```powershell
 cd app
 npm install
 npm run dev
 ```
+
+### Option B — Hardened Docker container (Phase 2)
+```powershell
+docker compose -f docker/compose.yaml up --build
+```
+Then open `http://127.0.0.1:8080`.

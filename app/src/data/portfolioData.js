@@ -466,10 +466,11 @@ spec:
     headers: [
       {
         name: 'Content-Security-Policy',
-        value: "default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'",
+        value:
+          "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
         purpose: {
-          fr: 'Bloque l’exécution de scripts injectés (XSS) et l’intégration en iframe.',
-          en: 'Mitigates XSS script injection and unauthorized framing.'
+          fr: 'CSP stricte sans unsafe-inline : bloque XSS, scripts tiers et intégration en iframe.',
+          en: 'Strict CSP with no unsafe-inline: blocks XSS, third-party scripts, and framing.'
         }
       },
       {
@@ -502,6 +503,30 @@ spec:
         purpose: {
           fr: 'Limite les informations d’URL transmises lors de la navigation externe.',
           en: 'Restricts referrer URL leakage on cross-origin navigation.'
+        }
+      },
+      {
+        name: 'Permissions-Policy',
+        value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+        purpose: {
+          fr: 'Désactive les API navigateur inutilisées par le portfolio.',
+          en: 'Disables browser hardware/API capabilities not used by this site.'
+        }
+      },
+      {
+        name: 'Cross-Origin-Opener-Policy',
+        value: 'same-origin',
+        purpose: {
+          fr: 'Isole le contexte de navigation contre les attaques inter-origines.',
+          en: 'Isolates the browsing context group from cross-origin documents.'
+        }
+      },
+      {
+        name: 'Cross-Origin-Resource-Policy',
+        value: 'same-origin',
+        purpose: {
+          fr: 'Empêche les sites tiers de charger directement les ressources statiques.',
+          en: 'Prevents cross-origin sites from embedding static resources.'
         }
       }
     ]

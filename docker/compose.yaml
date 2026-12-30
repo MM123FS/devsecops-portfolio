@@ -1,0 +1,24 @@
+services:
+  portfolio:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: devsecops-portfolio:local
+    container_name: portfolio-web
+    restart: unless-stopped
+    # Bind only to localhost so traffic must pass through a reverse proxy / Cloudflare Tunnel
+    ports:
+      - "127.0.0.1:8080:8080"
+    # Runtime container hardening
+    read_only: true
+    user: "101:101"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    # Minimal resource budget for a single VPS
+    cpus: "0.50"
+    mem_limit: 128m
+    pids_limit: 64

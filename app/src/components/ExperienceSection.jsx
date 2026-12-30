@@ -15,7 +15,7 @@ export default function ExperienceSection({ lang }) {
         <div className="two-col">
           <div>
             <h3 className="col-heading">
-              <Briefcase size={18} style={{ color: 'var(--accent)' }} />
+              <Briefcase size={18} className="heading-icon-accent" />
               {experience.workLabel[lang]}
             </h3>
 
@@ -37,7 +37,7 @@ export default function ExperienceSection({ lang }) {
 
           <div>
             <h3 className="col-heading">
-              <GraduationCap size={18} style={{ color: 'var(--accent)' }} />
+              <GraduationCap size={18} className="heading-icon-accent" />
               {experience.eduLabel[lang]}
             </h3>
 

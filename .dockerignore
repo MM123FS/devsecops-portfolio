@@ -1,0 +1,17 @@
+# Keep Docker build context minimal
+.git
+.github
+.gitignore
+README.md
+docs
+k8s
+terraform
+security
+zap-reports
+app/node_modules
+app/dist
+docker/compose.yaml
+**/*.md
+**/.env*
+**/*.key
+**/*.pem

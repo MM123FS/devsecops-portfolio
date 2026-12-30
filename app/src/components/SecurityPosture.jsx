@@ -29,12 +29,12 @@ export default function SecurityPosture({ lang }) {
           ))}
         </div>
 
-        <p className="section-subtitle" style={{ marginBottom: '1.25rem', fontSize: '0.85rem' }}>
+        <p className="section-subtitle security-note">
           {securityPosture.badgesNote[lang]}
         </p>
 
         <h3 className="col-heading">
-          <ShieldCheck size={18} style={{ color: 'var(--success)' }} />
+          <ShieldCheck size={18} className="heading-icon-success" />
           {lang === 'fr'
             ? 'En-têtes de sécurité HTTP appliqués (Nginx / Ingress)'
             : 'Enforced HTTP Security Headers (Nginx / Ingress)'}

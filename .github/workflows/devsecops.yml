@@ -97,43 +97,96 @@ jobs:
             --exit-code 1 \
             /workspace
 
-  # 5. Dynamic Application Security Testing (OWASP ZAP Baseline)
-  dast-zap:
-    name: OWASP ZAP DAST Baseline
+  # 5. Hardened Container Build, Trivy Image Scan, Runtime Checks & OWASP ZAP DAST
+  container-and-dast:
+    name: Container Hardening, Trivy Image & ZAP DAST
     runs-on: ubuntu-latest
     needs: [build-app]
     steps:
-      - name: Download built static site
-        uses: actions/download-artifact@v4
-        with:
-          name: portfolio-dist
-          path: app/dist
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - name: Serve built app locally and run OWASP ZAP baseline
+      - name: Build hardened multi-stage Docker image
+        run: docker build -f docker/Dockerfile -t devsecops-portfolio:ci .
+
+      - name: Check image size
+        run: docker images devsecops-portfolio:ci
+
+      - name: Scan built Docker image with Trivy
         run: |
-          python3 -m http.server 4173 --directory app/dist &
-          SERVER_PID=$!
-          trap "kill $SERVER_PID || true" EXIT
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock:ro \
+            ghcr.io/aquasecurity/trivy:latest \
+            image --scanners vuln \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
+            devsecops-portfolio:ci
+
+      - name: Run hardened container & verify runtime security controls
+        run: |
+          docker run -d \
+            --name portfolio-dast \
+            --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            --tmpfs /tmp:rw,noexec,nosuid,size=16m \
+            -p 127.0.0.1:8080:8080 \
+            devsecops-portfolio:ci
 
           for i in $(seq 1 15); do
-            if curl -sf http://127.0.0.1:4173 >/dev/null; then
+            if curl -sf http://127.0.0.1:8080/healthz >/dev/null; then
               break
             fi
             sleep 1
           done
 
+          echo "=== Non-root UID check ==="
+          ACTUAL_UID=$(docker exec portfolio-dast id -u)
+          echo "Container UID: $ACTUAL_UID"
+          test "$ACTUAL_UID" = "101"
+
+          echo "=== Security Headers check ==="
+          HEADERS=$(curl -sSI http://127.0.0.1:8080/)
+          echo "$HEADERS"
+          echo "$HEADERS" | grep -iq "^Content-Security-Policy:.*default-src 'none'"
+          echo "$HEADERS" | grep -iq "^X-Frame-Options: DENY"
+          echo "$HEADERS" | grep -iq "^X-Content-Type-Options: nosniff"
+          echo "$HEADERS" | grep -iq "^Referrer-Policy: strict-origin-when-cross-origin"
+          echo "$HEADERS" | grep -iq "^Permissions-Policy:"
+          echo "$HEADERS" | grep -iq "^Strict-Transport-Security:"
+
+          echo "=== Method allowlist check (POST must return 405) ==="
+          POST_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:8080/)
+          echo "POST / status: $POST_CODE"
+          test "$POST_CODE" = "405"
+
+          echo "=== Dotfile blocking check (/.env must return 404) ==="
+          DOT_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/.env)
+          echo "GET /.env status: $DOT_CODE"
+          test "$DOT_CODE" = "404"
+
+          echo "=== Server header check (no version leak) ==="
+          SERVER_HDR=$(echo "$HEADERS" | grep -i "^Server:" || true)
+          echo "$SERVER_HDR"
+          ! echo "$SERVER_HDR" | grep -Eq "nginx/[0-9]"
+
+      - name: Run OWASP ZAP DAST baseline against hardened Nginx
+        run: |
           mkdir -p zap-reports
           chmod 777 zap-reports
 
-          # Note: -I treats WARNings (e.g. missing Nginx headers before Phase 2) as non-fatal
-          # while still failing on high-risk FAIL findings and generating the full HTML report.
           docker run --rm --network host \
             -v "${{ github.workspace }}/zap-reports:/zap/wrk/:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py \
-            -t http://127.0.0.1:4173 \
+            -t http://127.0.0.1:8080 \
             -I \
             -r zap-baseline-report.html
+
+      - name: Inspect structured JSON access logs
+        if: always()
+        run: docker logs --tail 5 portfolio-dast || true
 
       - name: Upload OWASP ZAP report
         if: always()
@@ -142,3 +195,7 @@ jobs:
           name: zap-baseline-report
           path: zap-reports/zap-baseline-report.html
           retention-days: 14
+
+      - name: Stop & remove test container
+        if: always()
+        run: docker rm -f portfolio-dast || true
