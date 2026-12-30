@@ -2,7 +2,7 @@
 
 Rather than copying default TLS certificates or default credentials into this public repository, clone the official `wazuh/wazuh-docker` single-node stack directly on your VPS and apply these three hardening & memory overrides:
 
-1. **ARM64 support:** Wazuh 4.x officially ships `linux/arm64` images.
+1. **ARM64 support:** Use **`wazuh-docker` `v4.14.x` or newer**, which publishes native multi-arch `linux/arm64` Docker images (older tags like `v4.9.2` are `amd64`-only and fail with `exec format error` on Oracle Ampere A1).
 2. **Memory tuning (fits cleanly in 12 GB RAM alongside the portfolio):**
    In `wazuh.indexer` environment variables, set:
    ```yaml

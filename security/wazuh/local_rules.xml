@@ -12,7 +12,7 @@
     <decoded_as>json</decoded_as>
     <field name="method">\.+</field>
     <field name="uri">\.+</field>
-    <field name="status">^\d{3}$</field>
+    <status>^\d{3}$</status>
     <description>Portfolio Nginx structured JSON access event.</description>
   </rule>
 
@@ -30,7 +30,7 @@
   <!-- Disallowed HTTP method blocked by Nginx allowlist (GET/HEAD only -> 405) -->
   <rule id="100102" level="7">
     <if_sid>100100</if_sid>
-    <field name="status">^405$</field>
+    <status>^405$</status>
     <description>Disallowed HTTP method rejected on static portfolio: $(method) $(uri) from $(remote_addr)</description>
     <mitre>
       <id>T1190</id>
@@ -41,7 +41,7 @@
   <!-- Rate limit triggered (Nginx limit_req -> 429) -->
   <rule id="100103" level="8">
     <if_sid>100100</if_sid>
-    <field name="status">^429$</field>
+    <status>^429$</status>
     <description>Rate limit triggered (HTTP 429): possible scraping or flood from $(remote_addr)</description>
     <mitre>
       <id>T1498</id>
@@ -52,7 +52,7 @@
   <!-- Repeated 404/403 errors from same IP -> likely Gobuster/ffuf/Nikto scan -->
   <rule id="100104" level="3">
     <if_sid>100100</if_sid>
-    <field name="status">^40[34]$</field>
+    <status>^40[34]$</status>
     <description>Portfolio client error (HTTP $(status)): $(method) $(uri) from $(remote_addr)</description>
   </rule>
 
