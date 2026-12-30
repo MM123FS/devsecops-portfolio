@@ -1,0 +1,20 @@
+# Copy to terraform.tfvars (gitignored) and fill in your real values.
+# NEVER commit real OCIDs, fingerprints, API keys, or public IPs.
+
+tenancy_ocid     = "ocid1.tenancy.oc1..YOUR_TENANCY_OCID"
+user_ocid        = "ocid1.user.oc1..YOUR_USER_OCID"
+fingerprint      = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
+private_key_path = "~/.oci/oci_api_key.pem"
+region           = "eu-marseille-1"
+compartment_ocid = "ocid1.compartment.oc1..YOUR_COMPARTMENT_OCID"
+
+# Restrict SSH (port 22) strictly to your personal public IP/32
+admin_cidr = "YOUR_HOME_PUBLIC_IP/32"
+
+# Keep false when routing traffic through Cloudflare Tunnel (zero public web ports)
+enable_public_http = false
+
+# Target VPS profile (Oracle Cloud Always Free Ampere A1)
+instance_shape = "VM.Standard.A1.Flex"
+ocpus          = 2
+memory_in_gbs  = 12

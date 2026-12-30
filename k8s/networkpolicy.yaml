@@ -1,0 +1,33 @@
+# Default-deny ALL Ingress and Egress traffic in the portfolio namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: portfolio
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+# Allow ONLY Traefik (kube-system) to reach portfolio-web on TCP/8080.
+# Zero egress is required because this pod only serves static HTML/CSS/JS.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ingress-from-traefik
+  namespace: portfolio
+spec:
+  podSelector:
+    matchLabels:
+      app: portfolio-web
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: TCP
+          port: 8080
