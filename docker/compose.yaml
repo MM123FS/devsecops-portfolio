@@ -6,9 +6,10 @@ services:
     image: devsecops-portfolio:local
     container_name: portfolio-web
     restart: unless-stopped
-    # Bind only to localhost so traffic must pass through a reverse proxy / Cloudflare Tunnel
+    # Listen on all VPS interfaces (port 80 -> non-root container port 8080)
+    # so the portfolio is reachable directly at http://<VPS_PUBLIC_IP>
     ports:
-      - "127.0.0.1:8080:8080"
+      - "0.0.0.0:80:8080"
     # Runtime container hardening
     read_only: true
     user: "101:101"

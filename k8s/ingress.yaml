@@ -8,9 +8,9 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    # Replace with your real domain (kept as placeholder in public Git repo)
-    - host: portfolio.example.com
-      http:
+    # Matches direct requests to http://<VPS_PUBLIC_IP> (add `host: yourdomain.com`
+    # once you attach a domain name / HTTPS / Cloudflare Tunnel)
+    - http:
         paths:
           - path: /
             pathType: Prefix

@@ -11,8 +11,8 @@ compartment_ocid = "ocid1.compartment.oc1..YOUR_COMPARTMENT_OCID"
 # Restrict SSH (port 22) strictly to your personal public IP/32
 admin_cidr = "YOUR_HOME_PUBLIC_IP/32"
 
-# Keep false when routing traffic through Cloudflare Tunnel (zero public web ports)
-enable_public_http = false
+# True for direct http://<VPS_PUBLIC_IP> access; set false once Cloudflare Tunnel is active
+enable_public_http = true
 
 # Target VPS profile (Oracle Cloud Always Free Ampere A1)
 instance_shape = "VM.Standard.A1.Flex"

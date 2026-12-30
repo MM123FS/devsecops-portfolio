@@ -24,17 +24,13 @@ Runs on every push and pull request targeting `main`:
 4. **Trivy (FS & IaC)** — Scans lockfiles, Dockerfiles, Terraform, and Kubernetes manifests for CVEs and misconfigurations.
 5. **Container Hardening, Trivy Image & OWASP ZAP (DAST)** — Builds the hardened non-root Nginx image, scans it with Trivy, verifies runtime hardening (UID `101`, read-only FS, headers, `405` on `POST`, `404` on `/.env`), and runs OWASP ZAP against the running container.
 
-## Local Preview
+## Deploy on VPS (Oracle Cloud Ampere A1 / Ubuntu 24.04)
 
-### Option A — Dev server (Phase 1)
-```powershell
-cd app
-npm install
-npm run dev
+### Option A — Hardened Docker Container (fastest)
+```bash
+docker compose -f docker/compose.yaml up -d --build
 ```
+Then open `http://<VPS_PUBLIC_IP>` (port `80` → non-root Nginx port `8080`).
 
-### Option B — Hardened Docker container (Phase 2)
-```powershell
-docker compose -f docker/compose.yaml up --build
-```
-Then open `http://127.0.0.1:8080`.
+### Option B — Hardened `k3s` Kubernetes
+See [`docs/phase3-oci-k3s.md`](docs/phase3-oci-k3s.md) for ARM64 image build, OCI firewall rules, and `kubectl apply -k k8s/`.

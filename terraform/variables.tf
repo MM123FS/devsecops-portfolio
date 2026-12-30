@@ -51,9 +51,9 @@ variable "admin_cidr" {
 }
 
 variable "enable_public_http" {
-  description = "Keep false when using Cloudflare Tunnel (zero public HTTP/HTTPS ports on VPS)"
+  description = "Open TCP 80/443 for direct VPS public IP access (set false when switching to Cloudflare Tunnel)"
   type        = bool
-  default     = false
+  default     = true
 }
 
 # Reference sizing for Oracle Cloud Always Free Ampere A1 (ARM64)
