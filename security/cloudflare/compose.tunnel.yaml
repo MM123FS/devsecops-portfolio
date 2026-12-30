@@ -1,0 +1,26 @@
+# Optional Cloudflare Tunnel (Zero-Trust Edge)
+# Use this once you attach a custom domain to Cloudflare.
+# Benefits:
+#   - Closes inbound TCP 80/443 on OCI completely (outbound-only tunnel)
+#   - Adds HTTPS/TLS 1.3, DDoS mitigation, and managed WAF automatically
+#   - Switch docker/compose.yaml back to 127.0.0.1:8080:8080 and terraform enable_public_http = false
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:2024.12.2
+    container_name: portfolio-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Pass via local .env file (gitignored) — NEVER commit real tunnel tokens
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "65532:65532"
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: "0.25"
+    network_mode: host

@@ -1,4 +1,4 @@
-import { ShieldCheck, Clock } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function SecurityPosture({ lang }) {
@@ -21,10 +21,16 @@ export default function SecurityPosture({ lang }) {
                 <span className="pipeline-type">{stage.type}</span>
               </div>
               <p className="pipeline-desc">{stage.desc[lang]}</p>
-              <span className="badge-placeholder">
-                <Clock size={12} />
-                GitHub Actions Badge ({stage.status})
-              </span>
+              <a
+                href={securityPosture.workflowUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="badge-active"
+              >
+                <CheckCircle2 size={12} />
+                <span>{stage.status}</span>
+                <ExternalLink size={11} />
+              </a>
             </div>
           ))}
         </div>

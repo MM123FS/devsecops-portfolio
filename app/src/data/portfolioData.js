@@ -421,11 +421,13 @@ spec:
       fr: 'Chaque modification du code ou de l’infrastructure est conçue pour passer par une chaîne de contrôle automatisée avant déploiement.',
       en: 'Every code or infrastructure change is designed to pass through an automated security verification pipeline before deployment.'
     },
+    workflowUrl:
+      'https://github.com/MM123FS/devsecops-portfolio/actions/workflows/devsecops.yml',
     pipelineStages: [
       {
         name: 'Gitleaks',
         type: 'Secret Scanning',
-        status: 'Phase 4',
+        status: 'Active CI',
         desc: {
           fr: 'Détection de clés API, tokens et secrets dans l’historique Git avant tout build.',
           en: 'Scans Git commits and history for leaked API keys, tokens, and credentials.'
@@ -434,7 +436,7 @@ spec:
       {
         name: 'Semgrep',
         type: 'SAST',
-        status: 'Phase 4',
+        status: 'Active CI',
         desc: {
           fr: 'Analyse statique du code JavaScript/React pour prévenir XSS, injections et mauvaises pratiques.',
           en: 'Static application security testing on JS/React code to catch XSS and unsafe patterns.'
@@ -443,7 +445,7 @@ spec:
       {
         name: 'Trivy',
         type: 'IaC & Container',
-        status: 'Phase 4',
+        status: 'Active CI',
         desc: {
           fr: 'Scan des manifestes Terraform, Kubernetes, du Dockerfile et de l’image finale contre les CVE.',
           en: 'Scans Terraform, Kubernetes manifests, Dockerfile, and built container images for CVEs & misconfigs.'
@@ -452,16 +454,16 @@ spec:
       {
         name: 'OWASP ZAP',
         type: 'DAST',
-        status: 'Phase 4',
+        status: 'Active CI',
         desc: {
-          fr: 'Test dynamique automatisé (Baseline Scan) contre l’application en cours d’exécution.',
-          en: 'Automated Dynamic Application Security Testing (Baseline Scan) against the running app.'
+          fr: 'Test dynamique automatisé (Baseline Scan) contre le conteneur Nginx durci.',
+          en: 'Automated Dynamic Application Security Testing (Baseline Scan) against the hardened Nginx container.'
         }
       }
     ],
     badgesNote: {
-      fr: 'Emplacements prévus pour les badges GitHub Actions en direct (activés en Phase 4 lors de la mise en ligne du workflow CI/CD).',
-      en: 'Placeholders ready for live GitHub Actions status badges (activated in Phase 4 when the CI/CD workflow is pushed).'
+      fr: 'Pipeline GitHub Actions actif sur chaque push vers main (aucune image externe chargée par le navigateur pour préserver une CSP stricte). Cliquez sur un contrôle pour inspecter les exécutions en direct.',
+      en: 'Live GitHub Actions pipeline running on every push to main (no external badge images loaded in the browser to keep CSP strict). Click any check to view live workflow runs.'
     },
     headers: [
       {

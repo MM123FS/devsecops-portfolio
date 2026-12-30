@@ -1,0 +1,11 @@
+# Alternative locally-managed cloudflared config example (never commit real IDs/tokens).
+# WARNING: Never route Wazuh Dashboard publicly without Cloudflare Zero Trust Access (SSO/OTP).
+
+tunnel: YOUR_TUNNEL_UUID
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: portfolio.yourdomain.com
+    service: http://127.0.0.1:8080
+  # Catch-all (required by cloudflared)
+  - service: http_status:404

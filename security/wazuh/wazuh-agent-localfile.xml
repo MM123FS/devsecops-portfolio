@@ -1,0 +1,29 @@
+<!--
+  Add these <localfile> blocks inside <ossec_config> on the Wazuh agent/manager
+  (/var/ossec/etc/ossec.conf) running on the Ubuntu 24.04 VPS.
+
+  PRIVACY NOTE: Never expose raw visitor IPs, auth logs, or Wazuh dashboards
+  publicly on the portfolio website or in Git commits.
+-->
+
+<ossec_config>
+
+  <!-- 1. Hardened Nginx JSON access logs (streamed from container stdout to host file) -->
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/portfolio/access.json</location>
+  </localfile>
+
+  <!-- 2. SSH authentication logs (brute-force & invalid user detection) -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/auth.log</location>
+  </localfile>
+
+  <!-- 3. Fail2ban active ban/unban alerts -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/fail2ban.log</location>
+  </localfile>
+
+</ossec_config>

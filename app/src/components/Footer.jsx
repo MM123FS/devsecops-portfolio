@@ -9,8 +9,8 @@ export default function Footer({ lang }) {
         <span>
           © {new Date().getFullYear()} {profile.name} —{' '}
           {lang === 'fr'
-            ? 'Lab DevSecOps auto-hébergé (Phase 1 : Frontend statique)'
-            : 'Self-hosted DevSecOps Lab (Phase 1: Static Frontend)'}
+            ? 'Lab DevSecOps auto-hébergé (Nginx durci · k3s · CI/CD · Wazuh SIEM)'
+            : 'Self-hosted DevSecOps Lab (Hardened Nginx · k3s · CI/CD · Wazuh SIEM)'}
         </span>
         <span>{profile.email}</span>
       </div>

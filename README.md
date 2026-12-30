@@ -1,5 +1,7 @@
 # Mohammed Mouhssine — DevSecOps Portfolio Lab
 
+[![DevSecOps Security & Build Pipeline](https://github.com/MM123FS/devsecops-portfolio/actions/workflows/devsecops.yml/badge.svg)](https://github.com/MM123FS/devsecops-portfolio/actions/workflows/devsecops.yml)
+
 Self-hosted personal portfolio designed and operated as a production-like DevSecOps laboratory.
 
 ## Repository Structure
@@ -10,9 +12,9 @@ portfolio/
 ├── docker/                # Phase 2: Multi-stage hardened non-root Nginx container + compose.yaml
 ├── k8s/                   # Phase 3: Hardened k3s manifests (PSA restricted, NetworkPolicy, non-root)
 ├── terraform/             # Phase 3: Oracle Cloud (Ampere A1) VCN + default-deny NSG IaC
-├── .github/workflows/     # DevSecOps CI/CD pipeline (Gitleaks, Semgrep, Trivy, OWASP ZAP)
-├── security/              # Phase 5: Wazuh SIEM log shipping, Fail2ban/CrowdSec & Cloudflare Tunnel (upcoming)
-└── docs/                  # Architecture & deployment runbooks (Phase 3 OCI ARM64 guide)
+├── .github/workflows/     # Phase 4: DevSecOps CI/CD pipeline (Gitleaks, Semgrep, Trivy, OWASP ZAP)
+├── security/              # Phase 5: Wazuh SIEM rules, Fail2ban jails & Cloudflare Tunnel template
+└── docs/                  # Deployment runbooks (Phase 3 OCI ARM64 & Phase 5 Wazuh SIEM)
 ```
 
 ## CI/CD Pipeline (`.github/workflows/devsecops.yml`)

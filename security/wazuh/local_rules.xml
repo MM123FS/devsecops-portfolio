@@ -1,0 +1,69 @@
+<!--
+  Custom Wazuh SIEM detection rules for the hardened Nginx portfolio container.
+  Place on the Wazuh Manager at: /var/ossec/etc/rules/local_rules.xml
+  Matches structured JSON logs emitted by docker/nginx.conf:
+  {"timestamp","remote_addr","method","uri","status","user_agent","forwarded_for"}
+-->
+
+<group name="portfolio_web,nginx,attack,">
+
+  <!-- Base rule for portfolio Nginx JSON access log events -->
+  <rule id="100100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="method">\.+</field>
+    <field name="uri">\.+</field>
+    <field name="status">^\d{3}$</field>
+    <description>Portfolio Nginx structured JSON access event.</description>
+  </rule>
+
+  <!-- Suspicious path probes (dotfiles, CMS panels, common scanner targets) -->
+  <rule id="100101" level="6">
+    <if_sid>100100</if_sid>
+    <field name="uri" type="pcre2">(?i)(/\.env|/\.git|/wp-login\.php|/wp-admin|/xmlrpc\.php|/phpmyadmin|/admin|/server-status|/actuator)</field>
+    <description>Portfolio web probe detected: $(method) $(uri) from $(remote_addr) (HTTP $(status))</description>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>web_scan,recon,</group>
+  </rule>
+
+  <!-- Disallowed HTTP method blocked by Nginx allowlist (GET/HEAD only -> 405) -->
+  <rule id="100102" level="7">
+    <if_sid>100100</if_sid>
+    <field name="status">^405$</field>
+    <description>Disallowed HTTP method rejected on static portfolio: $(method) $(uri) from $(remote_addr)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>invalid_method,web_attack,</group>
+  </rule>
+
+  <!-- Rate limit triggered (Nginx limit_req -> 429) -->
+  <rule id="100103" level="8">
+    <if_sid>100100</if_sid>
+    <field name="status">^429$</field>
+    <description>Rate limit triggered (HTTP 429): possible scraping or flood from $(remote_addr)</description>
+    <mitre>
+      <id>T1498</id>
+    </mitre>
+    <group>dos,rate_limit,</group>
+  </rule>
+
+  <!-- Repeated 404/403 errors from same IP -> likely Gobuster/ffuf/Nikto scan -->
+  <rule id="100104" level="3">
+    <if_sid>100100</if_sid>
+    <field name="status">^40[34]$</field>
+    <description>Portfolio client error (HTTP $(status)): $(method) $(uri) from $(remote_addr)</description>
+  </rule>
+
+  <rule id="100105" level="10" frequency="6" timeframe="60">
+    <if_matched_sid>100104</if_matched_sid>
+    <same_field>remote_addr</same_field>
+    <description>Multiple 403/404 responses (possible directory scanner) from $(remote_addr)</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+    <group>web_scan,multiple_errors,</group>
+  </rule>
+
+</group>

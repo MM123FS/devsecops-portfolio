@@ -1,0 +1,27 @@
+# Copy to /etc/fail2ban/jail.local on the Ubuntu 24.04 VPS
+# Also copy nginx-probes.conf to /etc/fail2ban/filter.d/nginx-probes.conf
+
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+backend  = systemd
+banaction = iptables-multiport
+
+[sshd]
+enabled  = true
+port     = ssh
+mode     = aggressive
+logpath  = /var/log/auth.log
+maxretry = 4
+bantime  = 2h
+
+[nginx-probes]
+enabled  = true
+port     = http,https
+backend  = auto
+filter   = nginx-probes
+logpath  = /var/log/portfolio/access.json
+maxretry = 8
+findtime = 2m
+bantime  = 2h
