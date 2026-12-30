@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules/
+app/dist/
+.vite/
+zap-reports/
+
+# Environment & secrets (never commit!)
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
