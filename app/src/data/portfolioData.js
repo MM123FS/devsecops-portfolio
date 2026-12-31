@@ -226,8 +226,8 @@ export const portfolioData = {
     ],
     languages: [
       { name: { fr: 'Français', en: 'French' }, level: 'C1' },
-      { name: { fr: 'Anglais', en: 'English' }, level: 'B2' },
-      { name: { fr: 'Arabe', en: 'Arabic' }, level: { fr: 'Maternel', en: 'Native' } }
+      { name: { fr: 'Anglais', en: 'English' }, level: 'C1' },
+      { name: { fr: 'Arabe', en: 'Arabic' }, level: 'Native' }
     ],
     volunteering: [
       { org: 'Rotaract Club UIR', period: '2025 – 2026', role: { fr: 'Membre actif — actions associatives', en: 'Active member — community initiatives' } },
@@ -405,7 +405,7 @@ bettercap> arp.spoof on   # isolated lab only`,
       },
       {
         id: 'active-directory',
-        year: '2025',
+        year: '2026',
         duration: '10 h',
         roles: ['cloud', 'cyber'],
         roleOrder: { devsecops: 5, cloud: 2, cyber: 5 },
@@ -503,8 +503,8 @@ bettercap> arp.spoof on   # isolated lab only`,
         title: 'Cloud Perimeter (IaC)',
         sub: 'Default-deny NSG · Terraform',
         detail: {
-          fr: 'Pare-feu cloud défini en Terraform (terraform/network.tf). SSH (22) restreint à admin_cidr (refuse 0.0.0.0/0). Ports internes d’administration et SIEM fermés.',
-          en: 'Cloud firewall defined in Terraform (terraform/network.tf). SSH (22) restricted to admin_cidr (rejects 0.0.0.0/0). All internal admin and SIEM ports remain closed.'
+          fr: 'Pare-feu cloud défini en Terraform (terraform/network.tf). Accès SSH restreint à admin_cidr (refuse 0.0.0.0/0). Services internes d’administration et SIEM fermés à Internet.',
+          en: 'Cloud firewall defined in Terraform (terraform/network.tf). SSH access restricted to admin_cidr (rejects 0.0.0.0/0). All internal admin and SIEM services remain closed to the Internet.'
         },
         command: 'terraform fmt -check && terraform validate'
       },
@@ -550,7 +550,7 @@ bettercap> arp.spoof on   # isolated lab only`,
           fr: 'Logs Nginx JSON, SSH et Fail2ban montés en lecture seule (:ro). Règles perso 100101–100105 mappées MITRE ATT&CK. Dashboard invisible sur Internet (tunnel SSH uniquement).',
           en: 'Nginx JSON, SSH, and Fail2ban logs bind-mounted read-only (:ro). Custom rules 100101–100105 mapped to MITRE ATT&CK. Dashboard hidden behind SSH tunnel only.'
         },
-        command: 'ssh -L 8443:127.0.0.1:8443 <user>@<VPS_PUBLIC_IP>'
+        command: 'ssh -L <LOCAL_PORT>:127.0.0.1:<DASHBOARD_PORT> <user>@<VPS_PUBLIC_IP>'
       }
     ],
     workflowUrl:
