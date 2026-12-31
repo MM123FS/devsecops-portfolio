@@ -1076,6 +1076,25 @@ a {
   gap: 1.1rem;
 }
 
+.drawer-pdf {
+  width: min(860px, 100vw);
+}
+
+.cv-pdf-frame {
+  width: 100%;
+  flex: 1 1 560px;
+  min-height: 70vh;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.cv-pdf-fallback {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
 .drawer-head {
   display: flex;
   justify-content: space-between;

@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, Download, Eye, X, Printer } from 'lucide-react';
+import { FileText, Download, Eye, X, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 const SPRING = { type: 'spring', stiffness: 320, damping: 32 };
 
 export default function CvSection({ lang }) {
-  const { profile, cvSection, formations } = portfolioData;
+  const { profile, cvSection } = portfolioData;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -28,8 +28,10 @@ export default function CvSection({ lang }) {
 
         <div className="cv-card">
           <div>
-            <div className="cv-cmd">$ cat Mohammed_Mouhssine_CV.pdf --format=summary</div>
-            <h3 className="project-title">{profile.name} — {profile.headline[lang]}</h3>
+            <div className="cv-cmd">$ cat Mohammed_Mouhssine_CV.pdf</div>
+            <h3 className="project-title">
+              {profile.name} — {profile.headline[lang]}
+            </h3>
             <div className="cv-meta tabular">
               {profile.availability[lang]} · {profile.rhythm[lang]}
             </div>
@@ -71,10 +73,10 @@ export default function CvSection({ lang }) {
               onClick={() => setOpen(false)}
             />
             <motion.aside
-              className="drawer"
+              className="drawer drawer-pdf"
               role="dialog"
               aria-modal="true"
-              aria-label="CV Preview"
+              aria-label="Aperçu du CV PDF"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -83,20 +85,30 @@ export default function CvSection({ lang }) {
               <div className="drawer-head">
                 <div>
                   <div className="section-eyebrow">
-                    <FileText size={12} /> Interactive Resume
+                    <FileText size={12} /> Mohammed_Mouhssine_CV.pdf
                   </div>
-                  <h3 className="project-title">{profile.name}</h3>
-                  <div className="cv-meta">{profile.email} · {profile.phone}</div>
+                  <h3 className="project-title">
+                    {lang === 'fr' ? 'Aperçu du CV (PDF)' : 'Resume Preview (PDF)'}
+                  </h3>
                 </div>
                 <div className="cv-actions">
-                  <button
-                    type="button"
-                    className="drawer-close"
-                    onClick={() => window.print()}
-                    aria-label="Print resume"
+                  <a
+                    href={profile.cvPdfPath}
+                    download="Mohammed_Mouhssine_CV.pdf"
+                    className="social-btn social-btn-primary"
                   >
-                    <Printer size={16} />
-                  </button>
+                    <Download size={14} />
+                    <span>{cvSection.downloadBtn[lang]}</span>
+                  </a>
+                  <a
+                    href={profile.cvPdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="drawer-close"
+                    aria-label={lang === 'fr' ? 'Ouvrir dans un onglet' : 'Open in new tab'}
+                  >
+                    <ExternalLink size={16} />
+                  </a>
                   <button
                     type="button"
                     className="drawer-close"
@@ -108,53 +120,17 @@ export default function CvSection({ lang }) {
                 </div>
               </div>
 
-              <div className="drawer-box">
-                <div className="section-eyebrow">
-                  {lang === 'fr' ? 'Profil' : 'Profile'}
-                </div>
-                <p className="project-copy">{profile.bio[lang]}</p>
-              </div>
+              <iframe
+                src={`${profile.cvPdfPath}#view=FitH`}
+                className="cv-pdf-frame"
+                title={`CV ${profile.name}`}
+              />
 
-              <div className="drawer-box">
-                <div className="section-eyebrow">
-                  {lang === 'fr' ? 'Formation & Stages' : 'Education & Experience'}
-                </div>
-                {formations.items.map((it) => (
-                  <div key={it.id} className="cv-skill-row">
-                    <strong>{it.title[lang]}</strong>
-                    <span className="cert-sub tabular">
-                      {it.org} · {lang === 'fr' ? it.period : it.periodEn}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="drawer-box">
-                <div className="section-eyebrow">
-                  {lang === 'fr' ? 'Compétences techniques' : 'Technical Skills'}
-                </div>
-                {cvSection.skillsGroups.map((g) => (
-                  <div key={g.label.en} className="cv-skill-row">
-                    <strong>{g.label[lang]}</strong>
-                    <div className="mini-logos">
-                      {g.items.map((skill) => (
-                        <span key={skill} className="mini-logo-pill">
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <a
-                href={profile.cvPdfPath}
-                download="Mohammed_Mouhssine_CV.pdf"
-                className="social-btn social-btn-primary"
-              >
-                <Download size={15} />
-                <span>{cvSection.downloadBtn[lang]}</span>
-              </a>
+              <p className="cv-pdf-fallback">
+                {lang === 'fr'
+                  ? 'Si votre navigateur n’affiche pas le PDF intégré, utilisez le bouton « Télécharger PDF » ou ouvrez-le dans un nouvel onglet.'
+                  : 'If your browser does not render embedded PDFs, use “Download PDF” or open it in a new tab.'}
+              </p>
             </motion.aside>
           </>
         )}
