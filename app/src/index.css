@@ -393,8 +393,9 @@ a {
 
 .hero-bio {
   color: var(--text-secondary);
-  font-size: 0.93rem;
-  margin: 0 0 1.45rem;
+  font-size: 1.01rem;
+  line-height: 1.72;
+  margin: 0 0 1.4rem;
   max-width: 65ch;
 }
 

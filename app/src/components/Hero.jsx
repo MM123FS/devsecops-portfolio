@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Github, Linkedin, MapPin, Server } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Mail, Github, Linkedin, MapPin, ShieldCheck } from 'lucide-react';
 import profilePhoto from '../assets/profile.jpg';
 import { portfolioData, ROLE_IDS } from '../data/portfolioData';
 
@@ -7,7 +7,6 @@ const SPRING = { type: 'spring', stiffness: 320, damping: 32 };
 
 export default function Hero({ lang, role, setRole }) {
   const { profile, roles } = portfolioData;
-  const activeRole = roles[role];
 
   return (
     <section id="hero" className="hero">
@@ -18,10 +17,9 @@ export default function Hero({ lang, role, setRole }) {
             <span>{profile.availability[lang]}</span>
           </span>
 
-          <span className="meta-badge tabular">
-            <Server size={12} />
-            <span>{profile.liveLab.ip}</span>
-            <span>· {profile.liveLab.host}</span>
+          <span className="meta-badge">
+            <ShieldCheck size={12} />
+            <span>{profile.liveLab[lang]}</span>
           </span>
 
           <span className="meta-badge">
@@ -37,8 +35,11 @@ export default function Hero({ lang, role, setRole }) {
               {profile.name} · ISEN Méditerranée (Bac+4)
             </p>
 
-            {/* Dynamic Role/Lens Switcher */}
-            <div className="role-switcher" role="tablist" aria-label="Role lens">
+            {/* Single unified personal description */}
+            <p className="hero-bio">{profile.bio[lang]}</p>
+
+            {/* Subtle accent + project ordering lens */}
+            <div className="role-switcher" role="tablist" aria-label="Role filter">
               {ROLE_IDS.map((id) => {
                 const isActive = id === role;
                 return (
@@ -62,19 +63,6 @@ export default function Hero({ lang, role, setRole }) {
                 );
               })}
             </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${role}-${lang}`}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
-              >
-                <p className="hero-sub">{activeRole.subHeadline[lang]}</p>
-                <p className="hero-bio">{profile.bio[lang]}</p>
-              </motion.div>
-            </AnimatePresence>
 
             {/* Prominent Social Links (Accessible) */}
             <div className="social-bar" aria-label="Social links">
@@ -121,24 +109,6 @@ export default function Hero({ lang, role, setRole }) {
             />
           </motion.div>
         </div>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`kpi-${role}`}
-            className="kpi-grid"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-          >
-            {activeRole.highlights.map((m) => (
-              <div key={m.label.en} className="kpi-card">
-                <div className="kpi-value tabular">{m.value}</div>
-                <div className="kpi-label">{m.label[lang]}</div>
-              </div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
       </div>
     </section>
   );

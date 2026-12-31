@@ -23,58 +23,28 @@ export const portfolioData = {
       en: 'Rhythm: 2 weeks company / 1 week school'
     },
     liveLab: {
-      ip: '144.24.207.80',
-      host: 'Oracle Cloud A1 Flex · ARM64'
+      fr: 'Lab Auto-Hébergé · VPS Durci',
+      en: 'Self-Hosted Hardened VPS'
     },
     cvPdfPath: '/Mohammed_Mouhssine_CV.pdf',
     bio: {
-      fr: "Étudiant en 2ᵉ année du cycle ingénieur (Bac+4), option cybersécurité à l’ISEN Méditerranée. Formé à la sécurisation des applications et des réseaux, à la détection des menaces et aux tests d’intrusion. Curieux, rigoureux et autonome, je recherche un stage ou une alternance en cybersécurité (défense ou pentest), DevOps ou DevSecOps.",
-      en: '2nd-year engineering student (Bac+4) specializing in Cybersecurity at ISEN Méditerranée. Trained in application and network security, threat detection, and penetration testing. Curious, rigorous, and autonomous — seeking an internship or apprenticeship in Cybersecurity (Blue/Red), DevOps, or DevSecOps.'
+      fr: "Étudiant en 2ᵉ année du cycle ingénieur (Bac+4), spécialisé en Cybersécurité à l’ISEN Méditerranée (Toulon). Passionné par la sécurisation des infrastructures de bout en bout, j’allie une approche défensive (détection SIEM Wazuh, durcissement Linux/conteneurs, défense en profondeur) à une curiosité offensive (labs Kali Linux, Hydra, Bettercap, OSINT sous Rust). J’ai conçu ce portfolio lui-même comme un laboratoire de production auto-hébergé avec conteneur non-root, pare-feu en couches et pipeline CI/CD automatisé. Rigoureux, curieux et autonome, je recherche un stage dès mai 2027 ou une alternance dès septembre 2027 en cybersécurité (défense ou pentest), DevOps ou DevSecOps.",
+      en: '2nd-year engineering student (Bac+4) specializing in Cybersecurity at ISEN Méditerranée (Toulon, France). Passionate about securing systems end-to-end, I combine Blue Team defense (Wazuh SIEM detection, Linux/container hardening, defense in depth) with hands-on offensive practice (Kali Linux, Hydra, Bettercap, Rust OSINT). I built this portfolio as a self-hosted production-style lab featuring a non-root container, layered firewalls, and an automated DevSecOps CI/CD pipeline. Rigorous, curious, and autonomous, I am seeking an internship starting May 2027 or an apprenticeship starting September 2027 in Cybersecurity (Blue/Red), DevOps, or DevSecOps.'
     }
   },
 
   roles: {
     devsecops: {
       id: 'devsecops',
-      label: { fr: 'DevSecOps', en: 'DevSecOps' },
-      subHeadline: {
-        fr: 'Sécurisation CI/CD, conteneurs non-root, IaC & détection automatisée',
-        en: 'CI/CD security gates, non-root containers, IaC & automated scanning'
-      },
-      highlights: [
-        { value: '5/5', label: { fr: 'Jobs CI/CD verts', en: 'Passing CI/CD jobs' } },
-        { value: 'UID 101', label: { fr: 'Nginx non-root', en: 'Non-root Nginx' } },
-        { value: '0', label: { fr: 'FAIL OWASP ZAP', en: 'OWASP ZAP FAILs' } },
-        { value: '12 GB', label: { fr: 'OCI A1 ARM64', en: 'OCI A1 ARM64' } }
-      ]
+      label: { fr: 'DevSecOps', en: 'DevSecOps' }
     },
     cyber: {
       id: 'cyber',
-      label: { fr: 'Security Engineering', en: 'Security Engineering' },
-      subHeadline: {
-        fr: 'Défense SIEM Wazuh, détection active Fail2ban & labs offensifs (Kali / Bettercap / Hydra)',
-        en: 'Wazuh SIEM detection, Fail2ban active defense & isolated offensive labs'
-      },
-      highlights: [
-        { value: '5', label: { fr: 'Règles Wazuh perso', en: 'Custom Wazuh rules' } },
-        { value: '65', label: { fr: 'Checks ZAP PASS', en: 'ZAP PASS checks' } },
-        { value: '405/404', label: { fr: 'POST & /.env bloqués', en: 'POST & /.env blocked' } },
-        { value: 'MITRE', label: { fr: 'Mappé ATT&CK', en: 'ATT&CK-mapped' } }
-      ]
+      label: { fr: 'Security Engineering', en: 'Security Engineering' }
     },
     cloud: {
       id: 'cloud',
-      label: { fr: 'Cloud Infrastructure', en: 'Cloud Infrastructure' },
-      subHeadline: {
-        fr: 'Oracle Cloud (OCI), Terraform default-deny, Kubernetes (k3s) & Linux Ubuntu 24.04',
-        en: 'Oracle Cloud (OCI), default-deny Terraform, Kubernetes (k3s) & Ubuntu 24.04'
-      },
-      highlights: [
-        { value: '4', label: { fr: 'Couches firewall', en: 'Firewall layers' } },
-        { value: '2 OCPU', label: { fr: 'Ampere A1 ARM64', en: 'Ampere A1 ARM64' } },
-        { value: 'k3s', label: { fr: 'PSA restricted', en: 'PSA restricted' } },
-        { value: '0 egress', label: { fr: 'NetworkPolicy', en: 'NetworkPolicy' } }
-      ]
+      label: { fr: 'Cloud Infrastructure', en: 'Cloud Infrastructure' }
     }
   },
 
@@ -84,7 +54,7 @@ export const portfolioData = {
     { id: 'formations', fr: 'Formations', en: 'Education' },
     { id: 'cv', fr: 'CV', en: 'Resume' },
     { id: 'projects', fr: 'Projets', en: 'Projects' },
-    { id: 'bts', fr: 'BTS', en: 'BTS' }
+    { id: 'bts', fr: 'Infra', en: 'Infra' }
   ],
 
   techStack: {
@@ -101,7 +71,6 @@ export const portfolioData = {
       { id: 'Terraform', category: 'IaC', featured: true },
       { id: 'Wazuh', category: 'SIEM', featured: true },
       { id: 'Kubernetes', category: 'Orchestration', featured: true },
-      { id: 'Oracle Cloud', category: 'Cloud', featured: false },
       { id: 'Ubuntu', category: 'OS', featured: false },
       { id: 'Nginx', category: 'Web / Proxy', featured: false },
       { id: 'GitHub Actions', category: 'CI/CD', featured: false },
@@ -301,10 +270,9 @@ export const portfolioData = {
         duration: 'Live',
         roles: ['devsecops', 'cloud', 'cyber'],
         roleOrder: { devsecops: 1, cloud: 1, cyber: 2 },
-        tech: ['Docker', 'Terraform', 'Kubernetes', 'Wazuh', 'Oracle Cloud', 'Ubuntu', 'Nginx', 'GitHub Actions', 'Trivy'],
+        tech: ['Docker', 'Terraform', 'Kubernetes', 'Wazuh', 'Ubuntu', 'Nginx', 'GitHub Actions', 'Trivy'],
         github: 'https://github.com/MM123FS/devsecops-portfolio',
-        live: 'http://144.24.207.80',
-        terminal: `$ curl -sI http://144.24.207.80/.env
+        terminal: `$ curl -sI https://<portfolio-host>/.env
 HTTP/1.1 404 Not Found
 Server: nginx
 X-Frame-Options: DENY
@@ -318,12 +286,12 @@ X-Frame-Options: DENY
           en: 'Prove real DevSecOps engineering skills beyond a flat static resume.'
         },
         outcome: {
-          fr: 'VPS OCI ARM64 durci, conteneur non-root (UID 101), CI/CD 5/5 verte (0 FAIL ZAP) et Wazuh v4.14 privé.',
-          en: 'Hardened OCI ARM64 VPS, non-root Nginx (UID 101), 5/5 green CI/CD (0 ZAP FAILs), private Wazuh v4.14.'
+          fr: 'VPS Linux durci, conteneur non-root (UID 101), CI/CD 5/5 verte (0 FAIL ZAP) et Wazuh SIEM privé.',
+          en: 'Hardened Linux VPS, non-root Nginx (UID 101), 5/5 green CI/CD (0 ZAP FAILs), private Wazuh SIEM.'
         },
         details: {
-          fr: 'Build multi-stage (Node → nginx-unprivileged), read-only FS, cap_drop ALL, Terraform OCI default-deny, manifestes k3s (PSA restricted, zéro egress), Fail2ban et règles Wazuh MITRE ATT&CK derrière tunnel SSH.',
-          en: 'Multi-stage build (Node → nginx-unprivileged), read-only FS, cap_drop ALL, default-deny OCI Terraform, hardened k3s manifests (PSA restricted, zero egress), Fail2ban, and MITRE-mapped Wazuh rules over SSH tunnel.'
+          fr: 'Build multi-stage (Node → nginx-unprivileged), read-only FS, cap_drop ALL, Terraform IaC default-deny, manifestes k3s (PSA restricted, zéro egress), Fail2ban et règles Wazuh MITRE ATT&CK derrière tunnel SSH.',
+          en: 'Multi-stage build (Node → nginx-unprivileged), read-only FS, cap_drop ALL, default-deny Terraform IaC, hardened k3s manifests (PSA restricted, zero egress), Fail2ban, and MITRE-mapped Wazuh rules over SSH tunnel.'
         }
       },
       {
@@ -441,7 +409,7 @@ bettercap> arp.spoof on   # isolated lab only`,
         duration: '10 h',
         roles: ['cloud', 'cyber'],
         roleOrder: { devsecops: 5, cloud: 2, cyber: 5 },
-        tech: ['Oracle Cloud', 'Ubuntu'].slice(0, 0),
+        tech: [],
         terminal: `> Get-ADDomain | Select DNSRoot,DomainMode
 > New-ADOrganizationalUnit -Name "Security"
 > Add-ADGroupMember -Identity "SecOps"`,
@@ -521,22 +489,22 @@ bettercap> arp.spoof on   # isolated lab only`,
 
   bts: {
     title: {
-      fr: 'BTS — Dans les coulisses de ce portfolio',
-      en: 'BTS — Behind The Scenes of This Portfolio'
+      fr: 'Infrastructure Backend & Sécurité du Portfolio',
+      en: 'Backend Infrastructure Behind This Portfolio'
     },
     subtitle: {
-      fr: 'Architecture réelle servant cette page : cliquez sur un nœud ou copiez une commande de vérification.',
-      en: 'The actual architecture serving this page: inspect each node or copy live verification commands.'
+      fr: 'Vue d’ensemble de l’architecture sécurisée servant cette page (IP publique et détails sensibles volontairement masqués).',
+      en: 'Overview of the hardened architecture serving this page (public IP and sensitive infrastructure details intentionally redacted).'
     },
     nodes: [
       {
         id: 'edge',
         step: '01',
-        title: 'Oracle Cloud OCI',
-        sub: 'Ampere A1 · 2 OCPU · 12 GB',
+        title: 'Cloud Perimeter (IaC)',
+        sub: 'Default-deny NSG · Terraform',
         detail: {
-          fr: 'Pare-feu cloud NSG défini en Terraform (terraform/network.tf). SSH (22) restreint à admin_cidr (refuse 0.0.0.0/0). Ports 8080, 6443, 8443, 9200, 1514 et 55000 fermés.',
-          en: 'Cloud NSG defined in Terraform (terraform/network.tf). SSH (22) restricted to admin_cidr (rejects 0.0.0.0/0). Ports 8080, 6443, 8443, 9200, 1514, and 55000 stay closed.'
+          fr: 'Pare-feu cloud défini en Terraform (terraform/network.tf). SSH (22) restreint à admin_cidr (refuse 0.0.0.0/0). Ports internes d’administration et SIEM fermés.',
+          en: 'Cloud firewall defined in Terraform (terraform/network.tf). SSH (22) restricted to admin_cidr (rejects 0.0.0.0/0). All internal admin and SIEM ports remain closed.'
         },
         command: 'terraform fmt -check && terraform validate'
       },
@@ -571,18 +539,18 @@ bettercap> arp.spoof on   # isolated lab only`,
           fr: 'Chaque push exécute Gitleaks (historique complet + --redact), Semgrep SAST, npm audit + Vite build, Trivy (FS/IaC/Image), assertions runtime et OWASP ZAP (0 FAIL / 65 PASS).',
           en: 'Every push runs Gitleaks (full history + --redact), Semgrep SAST, npm audit + Vite build, Trivy (FS/IaC/Image), runtime checks, and OWASP ZAP (0 FAIL / 65 PASS).'
         },
-        command: 'curl -sI http://144.24.207.80/'
+        command: 'curl -sI http://<VPS_PUBLIC_IP>/'
       },
       {
         id: 'siem',
         step: '05',
-        title: 'Wazuh SIEM v4.14 ARM64',
-        sub: 'Loopback 127.0.0.1:8443',
+        title: 'Wazuh SIEM (Private)',
+        sub: 'Loopback only · SSH tunnel',
         detail: {
           fr: 'Logs Nginx JSON, SSH et Fail2ban montés en lecture seule (:ro). Règles perso 100101–100105 mappées MITRE ATT&CK. Dashboard invisible sur Internet (tunnel SSH uniquement).',
           en: 'Nginx JSON, SSH, and Fail2ban logs bind-mounted read-only (:ro). Custom rules 100101–100105 mapped to MITRE ATT&CK. Dashboard hidden behind SSH tunnel only.'
         },
-        command: 'ssh -L 8443:127.0.0.1:8443 ubuntu@144.24.207.80'
+        command: 'ssh -L 8443:127.0.0.1:8443 <user>@<VPS_PUBLIC_IP>'
       }
     ],
     workflowUrl:

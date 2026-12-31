@@ -9,8 +9,8 @@ export default function Footer({ lang }) {
         <span>
           © {new Date().getFullYear()} {profile.name} —{' '}
           {lang === 'fr'
-            ? 'Lab DevSecOps auto-hébergé sur Oracle Cloud A1 ARM64'
-            : 'Self-hosted DevSecOps Lab on Oracle Cloud A1 ARM64'}
+            ? 'Lab DevSecOps auto-hébergé sur VPS Linux durci'
+            : 'Self-hosted DevSecOps Lab on a hardened Linux VPS'}
         </span>
         <span className="mono">{profile.email}</span>
       </div>
