@@ -2,85 +2,86 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Github, Linkedin, MapPin, Server } from 'lucide-react';
 import profilePhoto from '../assets/profile.jpg';
 import { portfolioData, ROLE_IDS } from '../data/portfolioData';
-import StackLogos from './StackLogos';
 
-const SPRING = { type: 'spring', stiffness: 300, damping: 30 };
+const SPRING = { type: 'spring', stiffness: 320, damping: 32 };
 
 export default function Hero({ lang, role, setRole }) {
   const { profile, roles } = portfolioData;
   const activeRole = roles[role];
 
   return (
-    <section id="top" className="hero">
+    <section id="hero" className="hero">
       <div className="container">
-        <div className="hero-top-badges">
+        <div className="hero-badges">
           <span className="status-pill">
-            <span className="status-dot" aria-hidden="true" />
+            <span className="pulse-dot" aria-hidden="true" />
             <span>{profile.availability[lang]}</span>
           </span>
 
-          <span className="lab-pill tabular">
-            <Server size={13} />
-            <strong>{profile.liveLab.ip}</strong>
-            <span>/ {profile.liveLab.host}</span>
+          <span className="meta-badge tabular">
+            <Server size={12} />
+            <span>{profile.liveLab.ip}</span>
+            <span>· {profile.liveLab.host}</span>
           </span>
 
-          <span className="lab-pill">
-            <MapPin size={13} />
-            <span>
-              {profile.location} · {profile.mobility[lang]}
-            </span>
+          <span className="meta-badge">
+            <MapPin size={12} />
+            <span>{profile.location}</span>
           </span>
-        </div>
-
-        {/* 3-Lens Role Switcher with shared Framer Motion layoutId pill */}
-        <div className="role-switcher" role="tablist" aria-label="Role perspective">
-          {ROLE_IDS.map((id) => {
-            const isActive = id === role;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`role-btn ${isActive ? 'active' : ''}`}
-                onClick={() => setRole(id)}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="active-role-pill"
-                    className="role-btn-pill"
-                    transition={SPRING}
-                  />
-                )}
-                <span>{roles[id].label[lang]}</span>
-              </button>
-            );
-          })}
         </div>
 
         <div className="hero-grid">
           <div>
-            <h1 className="hero-name">{profile.name}</h1>
+            <h1 className="hero-focal">{profile.headline[lang]}</h1>
+            <p className="hero-name-line">
+              {profile.name} · ISEN Méditerranée (Bac+4)
+            </p>
+
+            {/* Dynamic Role/Lens Switcher */}
+            <div className="role-switcher" role="tablist" aria-label="Role lens">
+              {ROLE_IDS.map((id) => {
+                const isActive = id === role;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`role-btn ${isActive ? 'active' : ''}`}
+                    onClick={() => setRole(id)}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="hero-role-pill"
+                        className="role-pill"
+                        transition={SPRING}
+                      />
+                    )}
+                    <span>{roles[id].label[lang]}</span>
+                  </button>
+                );
+              })}
+            </div>
 
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${role}-${lang}`}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18 }}
               >
-                <p className="hero-tagline">{activeRole.tagline[lang]}</p>
-                <p className="hero-summary">{activeRole.summary[lang]}</p>
+                <p className="hero-sub">{activeRole.subHeadline[lang]}</p>
+                <p className="hero-bio">{profile.bio[lang]}</p>
               </motion.div>
             </AnimatePresence>
 
-            {/* Direct Contact Bar (Above the Fold) */}
-            <div className="contact-bar">
+            {/* Prominent Social Links (Accessible) */}
+            <div className="social-bar" aria-label="Social links">
               <a
                 href={`mailto:${profile.email}`}
-                className="contact-chip contact-chip-primary"
+                className="social-btn social-btn-primary"
+                aria-label="Send email to Mohammed Mouhssine"
               >
                 <Mail size={15} />
                 <span>{profile.email}</span>
@@ -89,16 +90,18 @@ export default function Hero({ lang, role, setRole }) {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-chip"
+                className="social-btn"
+                aria-label="GitHub profile"
               >
                 <Github size={15} />
-                <span>GitHub · MM123FS</span>
+                <span>GitHub</span>
               </a>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-chip"
+                className="social-btn"
+                aria-label="LinkedIn profile"
               >
                 <Linkedin size={15} />
                 <span>LinkedIn</span>
@@ -107,7 +110,7 @@ export default function Hero({ lang, role, setRole }) {
           </div>
 
           <motion.div
-            className="hero-photo-frame"
+            className="hero-photo-card"
             whileHover={{ scale: 1.02 }}
             transition={SPRING}
           >
@@ -119,7 +122,6 @@ export default function Hero({ lang, role, setRole }) {
           </motion.div>
         </div>
 
-        {/* Role-Swapped KPIs with Tabular Numerals */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`kpi-${role}`}
@@ -127,19 +129,16 @@ export default function Hero({ lang, role, setRole }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.18 }}
           >
-            {activeRole.metrics.map((metric) => (
-              <div key={metric.label.en} className="kpi-card">
-                <div className="kpi-value tabular">{metric.value}</div>
-                <div className="kpi-label">{metric.label[lang]}</div>
+            {activeRole.highlights.map((m) => (
+              <div key={m.label.en} className="kpi-card">
+                <div className="kpi-value tabular">{m.value}</div>
+                <div className="kpi-label">{m.label[lang]}</div>
               </div>
             ))}
           </motion.div>
         </AnimatePresence>
-
-        {/* Core Stack Logos Strip */}
-        <StackLogos />
       </div>
     </section>
   );

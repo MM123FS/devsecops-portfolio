@@ -9,8 +9,9 @@ WORKDIR /build
 COPY app/package.json app/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
-# Copy application source and compile to static /build/dist
+# Copy application source and public assets, then compile to static /build/dist
 COPY app/index.html app/vite.config.js ./
+COPY app/public ./public
 COPY app/src ./src
 RUN npm run build
 

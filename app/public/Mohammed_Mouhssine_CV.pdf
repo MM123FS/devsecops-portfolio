@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 3590 >> stream
+BT
+/F2 18 Tf 48 795 Td (MOHAMMED MOUHSSINE) Tj -48 -795 Td
+/F1 11 Tf 48 771.5 Td (Engineering Student - Cybersecurity: Defense, Pentest & DevSecOps) Tj -48 -771.5 Td
+/F1 9 Tf 48 755.0 Td (Internship from May 2027 | Apprenticeship from Sept 2027 \(2w company / 1w school\)) Tj -48 -755.0 Td
+/F1 9 Tf 48 740.5 Td (Toulon, France | +33 6 89 22 91 86 | mohammedmouhssine95@gmail.com) Tj -48 -740.5 Td
+/F1 9 Tf 48 726.0 Td (github.com/MM123FS | linkedin.com/in/mohammed-mouhssine123) Tj -48 -726.0 Td
+/F2 11 Tf 48 703.5 Td (EDUCATION) Tj -48 -703.5 Td
+/F1 9 Tf 48 687.0 Td (2026 - Present | ISEN Mediterranee - Toulon \(Engineering Degree Bac+4, Cybersecurity\)) Tj -48 -687.0 Td
+/F1 9 Tf 48 672.5 Td (2023 - 2026    | Universite Internationale de Rabat - School of Computer Science) Tj -48 -672.5 Td
+/F1 9 Tf 48 658.0 Td (  2025 - 2026  | 3rd year Core Engineering | 2023 - 2025 Integrated Prep Cycle) Tj -48 -658.0 Td
+/F1 9 Tf 48 643.5 Td (2022 - 2023    | Baccalaureat Sciences Physiques - Groupe Scolaire Hamilton, Fes) Tj -48 -643.5 Td
+/F2 11 Tf 48 621.0 Td (EXPERIENCE) Tj -48 -621.0 Td
+/F2 9 Tf 48 604.5 Td (Application Security Intern | Tribunal de 1ere Instance, Fes \(June - July 2026\)) Tj -48 -604.5 Td
+/F1 9 Tf 48 590.0 Td (- Web app for alternative sentencing \(MySQL, RBAC, OWASP Top 10, GitHub Actions CI/CD\).) Tj -48 -590.0 Td
+/F2 9 Tf 48 575.5 Td (IT Support & Networking Intern | Groupe Al Omrane, Fes \(July - Aug 2025\)) Tj -48 -575.5 Td
+/F1 9 Tf 48 561.0 Td (- L1 IT support and enterprise network simulation in Cisco Packet Tracer.) Tj -48 -561.0 Td
+/F2 11 Tf 48 538.5 Td (PROJECTS) Tj -48 -538.5 Td
+/F1 9 Tf 48 522.0 Td (- Self-Hosted DevSecOps Portfolio Lab \(OCI ARM64, Docker, k3s, Terraform, Wazuh, CI/CD\)) Tj -48 -522.0 Td
+/F1 9 Tf 48 507.5 Td (- Alternative Sentencing Web App \(~210h, RBAC, OWASP Top 10, MySQL, GitHub Actions\)) Tj -48 -507.5 Td
+/F1 9 Tf 48 493.0 Td (- Mini SOC Home Lab \(36h, Wazuh SIEM, Ubuntu agent, Kali Hydra SSH brute-force\)) Tj -48 -493.0 Td
+/F1 9 Tf 48 478.5 Td (- OSINT & SOCMINT Engine in Rust \(in progress, Axum, CLI, GitHub/LinkedIn/Instagram\)) Tj -48 -478.5 Td
+/F1 9 Tf 48 464.0 Td (- Isolated MITM Lab \(~16h, Kali + Windows VM, Bettercap ARP/DNS spoofing\)) Tj -48 -464.0 Td
+/F1 9 Tf 48 449.5 Td (- Active Directory on Windows Server \(10h\) & Secure Multi-VLAN/OSPF Lab) Tj -48 -449.5 Td
+/F1 9 Tf 48 435.0 Td (- Ocean Hackathon 2026 \(48h, team of ~10, loggerhead turtle awareness & mini-games\)) Tj -48 -435.0 Td
+/F2 11 Tf 48 412.5 Td (CERTIFICATIONS & LANGUAGES) Tj -48 -412.5 Td
+/F1 9 Tf 48 396.0 Td (- Fortinet \(C2\) - Introduction to Next-Generation Firewall \(NGFW\)) Tj -48 -396.0 Td
+/F1 9 Tf 48 381.5 Td (- Cisco - Introduction to Cybersecurity | Cisco - Ethical Hacker \(in progress\)) Tj -48 -381.5 Td
+/F1 9 Tf 48 367.0 Td (- French \(C1\) | English \(B2\) | Arabic \(Native\)) Tj -48 -367.0 Td
+/F2 11 Tf 48 344.5 Td (TECHNICAL SKILLS) Tj -48 -344.5 Td
+/F1 9 Tf 48 328.0 Td (Offensive: Kali Linux, Metasploit, Recon-ng, Bettercap, Hydra, ARP/DNS Spoofing) Tj -48 -328.0 Td
+/F1 9 Tf 48 313.5 Td (Defensive: Wazuh SIEM, Fail2ban, IPS/IDS, Firewalls, OWASP Top 10) Tj -48 -313.5 Td
+/F1 9 Tf 48 299.0 Td (DevSecOps/Cloud: Docker, Kubernetes \(k3s\), Terraform, GitHub Actions, Trivy, Semgrep) Tj -48 -299.0 Td
+/F1 9 Tf 48 284.5 Td (Networking & Dev: OSPF, VLAN, Packet Tracer, Active Directory, Rust, Python, Java, C, PHP, MySQL) Tj -48 -284.5 Td
+/F2 11 Tf 48 262.0 Td (VOLUNTEERING) Tj -48 -262.0 Td
+/F1 9 Tf 48 245.5 Td (- Rotaract Club UIR \(2025 - 2026\) | Ambassador Club UIR \(2025 - 2026\)) Tj -48 -245.5 Td
+ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+4038
+%%EOF

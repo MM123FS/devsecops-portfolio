@@ -1,23 +1,37 @@
+import { motion } from 'framer-motion';
 import { Shield, Sun, Moon, Languages } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-export default function Navbar({ lang, setLang, theme, setTheme }) {
-  const labels = portfolioData.nav[lang];
-
+export default function Navbar({ lang, setLang, theme, setTheme, activeSection }) {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#top" className="brand" aria-label="Mohammed Mouhssine Home">
-          <Shield size={17} className="heading-icon-accent" />
+        <a href="#hero" className="brand" aria-label="Mohammed Mouhssine Home">
+          <Shield size={17} className="accent-icon" />
           <span>mohammed.mouhssine</span>
-          <span className="brand-accent">~/secops</span>
+          <span className="brand-accent">~/sec</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary navigation">
-          <a href="#architecture">{labels.architecture}</a>
-          <a href="#projects">{labels.projects}</a>
-          <a href="#security">{labels.security}</a>
-          <a href="#experience">{labels.experience}</a>
+          {portfolioData.nav.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`nav-link ${isActive ? 'active' : ''}`}
+              >
+                {item[lang]}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-spy-bar"
+                    className="nav-active-bar"
+                    transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="nav-controls">
