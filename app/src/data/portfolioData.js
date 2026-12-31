@@ -1,3 +1,5 @@
+export const ROLE_IDS = ['devsecops', 'cyber', 'sysadmin'];
+
 export const portfolioData = {
   profile: {
     name: 'Mohammed Mouhssine',
@@ -11,17 +13,73 @@ export const portfolioData = {
     githubHandle: 'github.com/MM123FS',
     linkedin: 'https://www.linkedin.com/in/mohammed-mouhssine123',
     linkedinHandle: 'linkedin.com/in/mohammed-mouhssine123',
-    role: {
-      fr: 'Étudiant Ingénieur — Cybersécurité, DevOps & DevSecOps',
-      en: 'Engineering Student — Cybersecurity, DevOps & DevSecOps'
-    },
     availability: {
-      fr: 'Recherche stage 4–6 mois dès mai 2027',
-      en: 'Seeking 4–6 month internship starting May 2027'
+      fr: 'Stage 4–6 mois · Mai 2027',
+      en: '4–6 mo Internship · May 2027'
     },
-    heroSummary: {
-      fr: "Étudiant en 2ᵉ année du cycle ingénieur (Bac+4) à l'ISEN Méditerranée. Ce portfolio n'est pas un simple site statique : c'est un laboratoire DevSecOps auto-hébergé pensé comme une infrastructure de production (Docker durci, k3s, Terraform, CI/CD SAST/DAST et télémétrie SIEM Wazuh).",
-      en: '2nd-year engineering student (Bac+4) specializing in Cybersecurity at ISEN Méditerranée. This portfolio is not a flat static resume: it is a self-hosted DevSecOps lab engineered with production-grade practices (hardened Docker, k3s, Terraform, SAST/DAST CI/CD, and Wazuh SIEM telemetry).'
+    liveLab: {
+      ip: '144.24.207.80',
+      host: 'Oracle Cloud A1 Flex'
+    }
+  },
+
+  roles: {
+    devsecops: {
+      id: 'devsecops',
+      label: { fr: 'DevSecOps & Cloud', en: 'DevSecOps & Cloud' },
+      shortLabel: 'DevSecOps',
+      tagline: {
+        fr: 'Étudiant Ingénieur — DevSecOps, Cloud & Automatisation Sécurisée',
+        en: 'Engineering Student — DevSecOps, Cloud & Secure Automation'
+      },
+      summary: {
+        fr: "Je conçois ce portfolio comme un laboratoire de production sur Oracle Cloud (ARM64) : conteneur Nginx non-root, IaC Terraform par défaut fermée, manifestes k3s durcis et pipeline CI/CD automatisé (Gitleaks, Semgrep, Trivy, OWASP ZAP).",
+        en: 'I engineer this portfolio as a live production-style lab on Oracle Cloud (ARM64): non-root Nginx container, default-deny Terraform IaC, hardened k3s manifests, and automated CI/CD security gates (Gitleaks, Semgrep, Trivy, OWASP ZAP).'
+      },
+      metrics: [
+        { value: '5/5', label: { fr: 'Contrôles CI/CD actifs', en: 'Active CI/CD gates' } },
+        { value: 'UID 101', label: { fr: 'Conteneur non-root', en: 'Non-root runtime' } },
+        { value: '0', label: { fr: 'FAIL OWASP ZAP', en: 'OWASP ZAP FAILs' } },
+        { value: '12 GB', label: { fr: 'Oracle A1 ARM64', en: 'Oracle A1 ARM64' } }
+      ]
+    },
+    cyber: {
+      id: 'cyber',
+      label: { fr: 'Cybersécurité & Pentest', en: 'Cybersecurity & Pentest' },
+      shortLabel: 'Cyber / Sec',
+      tagline: {
+        fr: 'Étudiant Ingénieur — Défense Blue Team, Détection SIEM & Sécurité Offensive',
+        en: 'Engineering Student — Blue Team Detection, SIEM & Offensive Labs'
+      },
+      summary: {
+        fr: "Du développement d’un moteur OSINT/SOCMINT en Rust à l’exploitation contrôlée de failles ARP/DNS en lab isolé, jusqu’à la détection temps réel de sondes web et brute-force SSH via Wazuh SIEM et Fail2ban.",
+        en: 'From building a Rust OSINT/SOCMINT engine and running isolated ARP/DNS MITM labs, to real-time web-probe and SSH brute-force detection powered by Wazuh SIEM and Fail2ban.'
+      },
+      metrics: [
+        { value: '5', label: { fr: 'Règles Wazuh perso', en: 'Custom Wazuh rules' } },
+        { value: '65', label: { fr: 'Contrôles ZAP PASS', en: 'ZAP checks PASSED' } },
+        { value: '405/404', label: { fr: 'POST & /.env bloqués', en: 'POST & /.env blocked' } },
+        { value: 'MITRE', label: { fr: 'Règles mappées ATT&CK', en: 'ATT&CK-mapped rules' } }
+      ]
+    },
+    sysadmin: {
+      id: 'sysadmin',
+      label: { fr: 'Systèmes & Réseaux', en: 'Systems & Network' },
+      shortLabel: 'Sys & Net',
+      tagline: {
+        fr: 'Étudiant Ingénieur — Administration Linux, Active Directory & Architectures Réseau',
+        en: 'Engineering Student — Linux Admin, Active Directory & Network Architecture'
+      },
+      summary: {
+        fr: "Expérience pratique en support IT L1 (Groupe Al Omrane), déploiement Active Directory sous Windows Server, segmentation multi-VLAN/OSPF et exploitation d’un VPS Ubuntu 24.04 durci (iptables, Fail2ban, SSH tunnel).",
+        en: 'Hands-on experience across L1 IT support (Groupe Al Omrane), Windows Server Active Directory, multi-VLAN/OSPF segmentation, and hardening an Ubuntu 24.04 VPS (iptables, Fail2ban, SSH tunneling).'
+      },
+      metrics: [
+        { value: '4', label: { fr: 'Couches firewall', en: 'Firewall layers' } },
+        { value: '2 OCPU', label: { fr: 'Ubuntu 24.04 ARM64', en: 'Ubuntu 24.04 ARM64' } },
+        { value: 'VLAN', label: { fr: 'OSPF & HTTPS/SFTP', en: 'OSPF & HTTPS/SFTP' } },
+        { value: 'AD DS', label: { fr: 'Domain & RBAC', en: 'Domain & RBAC' } }
+      ]
     }
   },
 
@@ -29,16 +87,14 @@ export const portfolioData = {
     fr: {
       architecture: 'Architecture',
       projects: 'Projets',
-      security: 'Posture DevSecOps',
-      experience: 'Parcours',
-      certifications: 'Certifications'
+      security: 'DevSecOps',
+      experience: 'Parcours'
     },
     en: {
       architecture: 'Architecture',
       projects: 'Projects',
-      security: 'DevSecOps Posture',
-      experience: 'Experience',
-      certifications: 'Certifications'
+      security: 'DevSecOps',
+      experience: 'Background'
     }
   },
 
@@ -48,72 +104,66 @@ export const portfolioData = {
       en: 'Architecture & Live Ops'
     },
     subtitle: {
-      fr: "Cliquez sur chaque nœud de l'infrastructure pour inspecter les choix d'architecture, les mesures de durcissement et les extraits de configuration de ce dépôt.",
-      en: 'Click any infrastructure node to inspect architectural decisions, security hardening controls, and sanitized configuration snippets from this repository.'
+      fr: 'Cliquez sur chaque nœud pour inspecter la séparation des couches, les contrôles de durcissement et les extraits de configuration réels du dépôt.',
+      en: 'Click any node to inspect layer separation, hardening controls, and sanitized configuration snippets from this repository.'
     },
     nodes: [
       {
         id: 'visitor',
         step: '01',
         label: { fr: 'Visiteur / Recruteur', en: 'Visitor / Recruiter' },
-        tech: 'HTTPS / TLS 1.3',
+        tech: 'HTTP / CSP Strict',
         zone: 'Internet',
-        status: 'edge',
         summary: {
-          fr: 'Le navigateur établit une connexion chiffrée HTTPS. Aucune IP directe du serveur d’origine n’est exposée publiquement.',
-          en: 'The browser initiates an encrypted HTTPS session. No origin server IP is exposed publicly.'
+          fr: 'Les requêtes arrivent sur le port 80 du VPS via NAT Oracle Cloud. Chaque réponse impose des en-têtes navigateur stricts sans traqueurs tiers.',
+          en: 'Requests enter port 80 on the VPS via Oracle Cloud 1:1 NAT. Every response enforces strict browser security headers with zero third-party trackers.'
         },
         hardening: {
           fr: [
-            'Redirection forcée HTTP → HTTPS (HSTS)',
-            'Protection contre le sniffing MIME et le clickjacking via en-têtes HTTP stricts',
-            'Zéro traqueur tiers, zéro cookie publicitaire, zéro script externe non maîtrisé'
+            'Content-Security-Policy avec default-src \'none\' et script-src \'self\'',
+            'Protection anti-clickjacking (X-Frame-Options: DENY) et anti-MIME sniffing',
+            'Zéro cookie publicitaire, zéro police externe ou script non maîtrisé'
           ],
           en: [
-            'Enforced HTTP → HTTPS redirect (HSTS)',
-            'MIME-sniffing and clickjacking protection via strict HTTP response headers',
-            'Zero third-party trackers, zero advertising cookies, zero untrusted external scripts'
+            'Content-Security-Policy with default-src \'none\' and script-src \'self\'',
+            'Anti-clickjacking (X-Frame-Options: DENY) and MIME-sniffing protection',
+            'Zero ad cookies, zero external font CDNs or untrusted scripts'
           ]
         },
-        snippetTitle: 'Response Security Policy (Preview)',
-        snippet: `Strict-Transport-Security: max-age=31536000; includeSubDomains
-X-Content-Type-Options: nosniff
-X-Frame-Options: DENY
-Referrer-Policy: strict-origin-when-cross-origin`
+        snippetTitle: 'docker/security-headers.conf',
+        snippet: `add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';" always;
+add_header X-Frame-Options "DENY" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;`
       },
       {
         id: 'cloudflare',
         step: '02',
-        label: { fr: 'Cloudflare WAF & Tunnel', en: 'Cloudflare WAF & Tunnel' },
-        tech: 'Zero-Trust Edge',
-        zone: 'DMZ / Edge',
-        status: 'protected',
+        label: { fr: 'OCI NSG & Fail2ban', en: 'OCI NSG & Fail2ban' },
+        tech: 'Cloud + Host FW',
+        zone: 'Perimeter / Edge',
         summary: {
-          fr: 'Filtrage DDoS, WAF managé et Cloudflare Tunnel (cloudflared) : le VPS n’a aucun port HTTP/HTTPS entrant ouvert sur Internet.',
-          en: 'Managed WAF, DDoS mitigation, and Cloudflare Tunnel (cloudflared): the VPS keeps zero inbound HTTP/HTTPS ports open to the public Internet.'
+          fr: 'Pare-feu cloud default-deny (Terraform) doublé d’iptables et Fail2ban sur Ubuntu 24.04. Option Cloudflare Tunnel prête pour fermer le port 80.',
+          en: 'Default-deny cloud firewall (Terraform) paired with Ubuntu 24.04 iptables and Fail2ban. Optional Cloudflare Tunnel template ready to close port 80.'
         },
         hardening: {
           fr: [
-            'Surface d’attaque réseau réduite : ports 80/443 fermés côté pare-feu VPS',
-            'Rate limiting contre les scans automatisés et le brute-force applicatif',
-            'Terminaison TLS moderne (TLS 1.2/1.3 uniquement)'
+            'SSH (22) restreint à admin_cidr uniquement (refuse 0.0.0.0/0 dans Terraform)',
+            'Ports 8080, 6443, 8443, 9200, 1514 et 55000 jamais exposés sur Internet',
+            'Fail2ban bannit automatiquement les scanners répétés (sshd & nginx-probes)'
           ],
           en: [
-            'Minimized network attack surface: ports 80/443 closed on the VPS firewall',
-            'Rate limiting against automated scanners and application brute-force',
-            'Modern TLS termination (TLS 1.2/1.3 only)'
+            'SSH (22) restricted strictly to admin_cidr (Terraform rejects 0.0.0.0/0)',
+            'Ports 8080, 6443, 8443, 9200, 1514, and 55000 never exposed publicly',
+            'Fail2ban automatically bans repeat offenders (sshd & nginx-probes)'
           ]
         },
-        snippetTitle: 'terraform/firewall.tf (Target Architecture)',
-        snippet: `# Default-deny inbound policy; SSH restricted to admin CIDR
-# Public web traffic enters via outbound Cloudflare Tunnel
-resource "hcloud_firewall" "vps_fw" {
-  name = "portfolio-default-deny"
-  rule {
-    direction  = "in"
-    protocol   = "tcp"
-    port       = "22"
-    source_ips = [var.admin_cidr]
+        snippetTitle: 'terraform/variables.tf (Guardrail)',
+        snippet: `variable "admin_cidr" {
+  type = string
+  validation {
+    condition     = var.admin_cidr != "0.0.0.0/0"
+    error_message = "Refusing to open SSH (port 22) to 0.0.0.0/0."
   }
 }`
       },
@@ -123,39 +173,31 @@ resource "hcloud_firewall" "vps_fw" {
         label: { fr: 'Ingress k3s (Traefik)', en: 'k3s Ingress (Traefik)' },
         tech: 'Kubernetes / k3s',
         zone: 'Cluster Control',
-        status: 'isolated',
         summary: {
-          fr: 'Routage interne dans un namespace dédié (portfolio) avec NetworkPolicy restrictive autorisant uniquement le flux Ingress → Pod.',
-          en: 'Internal routing inside a dedicated namespace (portfolio) enforced by a restrictive NetworkPolicy allowing only Ingress → Pod traffic.'
+          fr: 'Namespace dédié avec Pod Security Admission restricted et NetworkPolicy default-deny (zéro trafic sortant autorisé depuis le pod).',
+          en: 'Dedicated namespace enforcing Pod Security Admission restricted and a default-deny NetworkPolicy with zero outbound egress allowed.'
         },
         hardening: {
           fr: [
-            'Namespace dédié isolé des composants système',
-            'NetworkPolicy deny-all par défaut en entrée et sortie',
-            'Limitation de débit et headers de sécurité injectés au niveau de la passerelle'
+            'automountServiceAccountToken: false (zéro jeton API Kubernetes)',
+            'NetworkPolicy ingress restreinte à kube-system (Traefik) → TCP/8080',
+            'Zéro egress : empêche les reverse shells ou téléchargements malveillants'
           ],
           en: [
-            'Dedicated namespace isolated from kube-system workloads',
-            'Default-deny NetworkPolicy for both ingress and egress',
-            'Rate limiting and security headers enforced at the gateway layer'
+            'automountServiceAccountToken: false (no Kubernetes API credentials)',
+            'Ingress allowed strictly from kube-system (Traefik) → TCP/8080',
+            'Zero egress: blocks reverse shells and outbound malware downloads'
           ]
         },
-        snippetTitle: 'k8s/networkpolicy.yaml (Target Architecture)',
+        snippetTitle: 'k8s/networkpolicy.yaml',
         snippet: `apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: portfolio-allow-ingress
+  name: default-deny-all
   namespace: portfolio
 spec:
-  podSelector:
-    matchLabels:
-      app: portfolio-web
-  policyTypes: ["Ingress", "Egress"]
-  ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system`
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]`
       },
       {
         id: 'container',
@@ -163,249 +205,289 @@ spec:
         label: { fr: 'Conteneur Nginx Durci', en: 'Hardened Nginx Container' },
         tech: 'Non-Root / Read-Only',
         zone: 'Workload Pod',
-        status: 'hardened',
         summary: {
-          fr: 'Build multi-stage : Node compile les assets statiques, puis seul le binaire Nginx minimaliste non-root les sert en lecture seule.',
-          en: 'Multi-stage build: Node compiles static assets, then only a minimal non-root Nginx image serves them with a read-only root filesystem.'
+          fr: 'Build multi-stage : Node compile les assets statiques puis est supprimé. Seul Nginx unprivileged (UID 101) sert dist/ en lecture seule.',
+          en: 'Multi-stage build: Node compiles static assets and is discarded. Only unprivileged Nginx (UID 101) serves dist/ read-only.'
         },
         hardening: {
           fr: [
-            'runAsNonRoot: true & allowPrivilegeEscalation: false',
-            'readOnlyRootFilesystem: true (volumes tmpfs uniquement pour /var/cache/nginx et /var/run)',
-            'Capabilities Linux toutes supprimées (drop: ["ALL"])'
+            'read_only: true, cap_drop: ALL, no-new-privileges: true',
+            'Méthodes HTTP limitées à GET/HEAD (405 sur POST) & dotfiles bloqués (404)',
+            'Rate limiting 10r/s (burst 20 → HTTP 429) & server_tokens off'
           ],
           en: [
-            'runAsNonRoot: true & allowPrivilegeEscalation: false',
-            'readOnlyRootFilesystem: true (tmpfs mounts only for /var/cache/nginx and /var/run)',
-            'All Linux capabilities dropped (drop: ["ALL"])'
+            'read_only: true, cap_drop: ALL, no-new-privileges: true',
+            'HTTP methods restricted to GET/HEAD (405 on POST) & dotfiles blocked (404)',
+            'Rate limiting 10r/s (burst 20 → HTTP 429) & server_tokens off'
           ]
         },
-        snippetTitle: 'k8s/deployment.yaml (SecurityContext)',
-        snippet: `securityContext:
-  runAsNonRoot: true
-  runAsUser: 101
-  readOnlyRootFilesystem: true
-  allowPrivilegeEscalation: false
-  capabilities:
-    drop: ["ALL"]`
+        snippetTitle: 'docker/compose.yaml (Hardening)',
+        snippet: `read_only: true
+user: "101:101"
+cap_drop:
+  - ALL
+security_opt:
+  - no-new-privileges:true
+tmpfs:
+  - /tmp:rw,noexec,nosuid,size=16m`
       },
       {
         id: 'siem',
         step: '05',
-        label: { fr: 'Pipeline Logs → Wazuh SIEM', en: 'Log Pipeline → Wazuh SIEM' },
-        tech: 'Wazuh + Fail2ban',
+        label: { fr: 'Logs → Wazuh SIEM', en: 'Logs → Wazuh SIEM' },
+        tech: 'Wazuh v4.14 ARM64',
         zone: 'SOC & Telemetry',
-        status: 'monitored',
         summary: {
-          fr: 'Les journaux Nginx, SSH et alertes Fail2ban/CrowdSec sont collectés par l’agent Wazuh pour détecter scans, brute-force et anomalies.',
-          en: 'Nginx access/error logs, SSH auth logs, and Fail2ban/CrowdSec alerts are shipped by the Wazuh agent to detect scanners, brute-force, and anomalies.'
+          fr: 'Logs Nginx JSON, SSH auth.log et Fail2ban sont montés en lecture seule dans Wazuh Manager. Dashboard accessible uniquement via tunnel SSH.',
+          en: 'Nginx JSON access logs, SSH auth.log, and Fail2ban logs are bind-mounted read-only into Wazuh Manager. Dashboard accessible solely over SSH tunnel.'
         },
         hardening: {
           fr: [
-            'Aucune IP brute visiteur ni interface Wazuh exposée publiquement',
-            'Corrélation automatique des tentatives 404/403 répétées et scans Nikto/Gobuster',
-            'Rétention et journalisation structurée JSON côté serveur web'
+            'Dashboard verrouillé sur 127.0.0.1:8443 (zéro exposition publique)',
+            'Règles perso 100101–100105 mappées MITRE ATT&CK (T1595.002, T1190)',
+            'Corrélation stateful : 6+ erreurs 403/404 en 60s → alerte scanner niveau 10'
           ],
           en: [
-            'No raw visitor IPs or Wazuh dashboards ever exposed publicly',
-            'Automated correlation for repeated 404/403 probes and scanner signatures',
-            'Structured JSON access logging on the web server'
+            'Dashboard locked to 127.0.0.1:8443 (zero public exposure)',
+            'Custom rules 100101–100105 mapped to MITRE ATT&CK (T1595.002, T1190)',
+            'Stateful correlation: 6+ 403/404 hits in 60s → level-10 scanner alert'
           ]
         },
-        snippetTitle: 'security/wazuh-agent-localfile.conf',
-        snippet: `<localfile>
-  <log_format>json</log_format>
-  <location>/var/log/nginx/access.json</location>
-</localfile>
-<localfile>
-  <log_format>syslog</log_format>
-  <location>/var/log/auth.log</location>
-</localfile>`
+        snippetTitle: 'security/wazuh/local_rules.xml',
+        snippet: `<rule id="100101" level="6">
+  <if_sid>100100</if_sid>
+  <field name="uri" type="pcre2">(?i)(/\\.env|/\\.git|/wp-login\\.php)</field>
+  <mitre><id>T1595.002</id></mitre>
+</rule>`
       }
     ]
   },
 
   projects: {
     title: {
-      fr: 'Projets Techniques & Labs',
-      en: 'Technical Projects & Labs'
+      fr: 'Projets & Études de Cas',
+      en: 'Projects & Case Studies'
     },
     subtitle: {
-      fr: 'Chaque projet est structuré selon une approche d’ingénierie : contexte, architecture, sécurité et retours d’expérience.',
-      en: 'Each project is documented with an engineering lens: context, architecture, security controls, and key takeaways.'
+      fr: 'Filtrez par rôle, mot-clé ou technologie. Cliquez sur un projet pour ouvrir l’étude de cas complète (Problème → Action → Résultat).',
+      en: 'Filter by role lens, search, or stack tags. Click any project to open its full case study drawer (Problem → Action → Result).'
     },
-    tabs: {
-      fr: {
-        context: 'Contexte',
-        architecture: 'Architecture',
-        security: 'Sécurité',
-        takeaways: 'Acquis'
-      },
-      en: {
-        context: 'Context',
-        architecture: 'Architecture',
-        security: 'Security',
-        takeaways: 'Takeaways'
-      }
+    searchPlaceholder: {
+      fr: 'Rechercher un projet, outil ou protocole…',
+      en: 'Search project, tool, or protocol…'
     },
+    allTagsLabel: { fr: 'Tout', en: 'All' },
+    viewGrid: { fr: 'Grille', en: 'Grid' },
+    viewTable: { fr: 'Index', en: 'Index' },
+    openCaseStudy: { fr: 'Étude de cas', en: 'Case Study' },
     items: [
       {
+        id: 'devsecops-portfolio-lab',
+        year: '2026',
+        visual: { code: 'OCI · k3s · WAZUH', sub: 'UID 101 · 0 FAIL', accent: 'devsecops' },
+        roles: ['devsecops', 'cyber', 'sysadmin'],
+        roleOrder: { devsecops: 1, cyber: 2, sysadmin: 1 },
+        title: {
+          fr: 'Portfolio Lab DevSecOps Auto-Hébergé',
+          en: 'Self-Hosted DevSecOps Portfolio Lab'
+        },
+        hook: {
+          fr: 'Infrastructure de production sur Oracle Cloud ARM64 avec CI/CD sécurisée et SIEM Wazuh privé.',
+          en: 'Production-style Oracle Cloud ARM64 stack with automated security gates and private Wazuh SIEM.'
+        },
+        cardTags: ['Docker', 'CI/CD', 'Wazuh SIEM'],
+        tags: ['Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'Wazuh SIEM', 'Nginx', 'Ubuntu'],
+        caseStudy: {
+          fr: {
+            problem:
+              'Un portfolio statique classique prouve peu de compétences concrètes en ingénierie sécurité. L’objectif était de concevoir et exploiter une vraie plateforme sécurisée sur un VPS gratuit.',
+            action:
+              'Déploiement d’un conteneur multi-stage Nginx non-root (UID 101, read-only, cap_drop ALL), IaC Terraform OCI default-deny, manifestes k3s (PSA restricted, zéro egress), pipeline GitHub Actions (Gitleaks, Semgrep, Trivy, OWASP ZAP) et Wazuh v4.14 ARM64 + Fail2ban derrière tunnel SSH.',
+            result:
+              '5/5 jobs CI/CD verts, 0 FAIL OWASP ZAP (65 PASS), POST et /.env bloqués (405/404), et alertes MITRE ATT&CK remontées en direct dans Wazuh.'
+          },
+          en: {
+            problem:
+              'A flat static portfolio rarely proves real-world security engineering skills. The goal was to architect and operate a hardened, budget-friendly production lab on a single VPS.',
+            action:
+              'Built a multi-stage non-root Nginx container (UID 101, read-only FS, cap_drop ALL), default-deny OCI Terraform IaC, hardened k3s manifests (PSA restricted, zero egress), automated CI/CD (Gitleaks, Semgrep, Trivy, OWASP ZAP), and ARM64 Wazuh v4.14 + Fail2ban accessed only via SSH tunnel.',
+            result:
+              '5/5 CI/CD security checks green, 0 OWASP ZAP FAILs (65 PASS), POST & /.env blocked (405/404), and live MITRE ATT&CK web-probe alerts inside Wazuh.'
+          }
+        }
+      },
+      {
         id: 'rust-osint',
+        year: '2026',
+        visual: { code: 'RUST · AXUM · CLI', sub: 'ASYNC · OSINT', accent: 'cyber' },
+        roles: ['cyber', 'devsecops'],
+        roleOrder: { devsecops: 3, cyber: 1, sysadmin: 5 },
         title: {
           fr: 'Moteur OSINT & SOCMINT sous Rust',
           en: 'OSINT & SOCMINT Engine in Rust'
         },
-        badge: 'Rust • Axum • CLI',
-        year: '2026',
-        tags: ['Rust', 'Axum', 'OSINT', 'SOCMINT', 'CLI'],
-        content: {
+        hook: {
+          fr: 'Extraction et corrélation de données publiques (GitHub, LinkedIn, Instagram) via API Axum et CLI.',
+          en: 'Public profile extraction and correlation (GitHub, LinkedIn, Instagram) via async Axum API & CLI.'
+        },
+        cardTags: ['Rust', 'Axum', 'OSINT'],
+        tags: ['Rust', 'Axum', 'OSINT', 'CLI', 'Security'],
+        caseStudy: {
           fr: {
-            context:
-              "Développement d'un moteur d'investigation numérique (OSINT/SOCMINT) capable de collecter et corréler des données publiques depuis GitHub, LinkedIn et Instagram via une API HTTP et une interface CLI.",
-            architecture:
-              'Backend asynchrone écrit en Rust avec le framework Axum, découplé en modules d’extraction par plateforme et un binaire CLI pour l’automatisation et l’export structuré.',
-            security:
-              'Gestion stricte de la mémoire sans garbage collector (ownership Rust), limitation du périmètre aux données publiquement accessibles et validation des entrées utilisateur côté API.',
-            takeaways:
-              'Maîtrise de la programmation asynchrone en Rust (Tokio/Axum), gestion robuste des erreurs et structuration modulaire de parseurs.'
+            problem:
+              'La collecte manuelle d’empreintes numériques publiques sur plusieurs plateformes est lente, répétitive et sujette aux erreurs de formatage.',
+            action:
+              'Conception d’un backend asynchrone en Rust (Tokio/Axum) découpé en modules d’extraction par plateforme, couplé à un binaire CLI pour l’export structuré.',
+            result:
+              'Outil rapide et sûr en mémoire (garanties ownership Rust), périmètre strictement limité aux sources publiques et validation des entrées API.'
           },
           en: {
-            context:
-              'Built an OSINT/SOCMINT investigation engine to extract and correlate publicly available profile data across GitHub, LinkedIn, and Instagram via both an HTTP API and a CLI.',
-            architecture:
-              'Asynchronous Rust backend powered by Axum, organized into platform-specific extraction modules and a dedicated CLI binary for automated runs and structured output.',
-            security:
-              'Memory-safe execution guaranteed by Rust ownership rules, strict scoping to public data sources, and input validation on API endpoints.',
-            takeaways:
-              'Hands-on mastery of async Rust (Tokio/Axum), resilient error handling, and modular scraper/API design.'
+            problem:
+              'Manually gathering and correlating public digital footprints across multiple platforms is slow, repetitive, and inconsistent.',
+            action:
+              'Built an asynchronous Rust backend (Tokio/Axum) with modular platform extractors and a dedicated CLI binary for automated, structured exports.',
+            result:
+              'Memory-safe execution via Rust ownership guarantees, strictly scoped to publicly accessible sources with validated API inputs.'
           }
         }
       },
       {
         id: 'wazuh-soc',
+        year: '2026',
+        visual: { code: 'WAZUH · UBUNTU', sub: 'SSH · HYDRA', accent: 'cyber' },
+        roles: ['cyber', 'sysadmin', 'devsecops'],
+        roleOrder: { devsecops: 2, cyber: 2, sysadmin: 3 },
         title: {
           fr: 'Mini SOC Home Lab (Wazuh SIEM)',
           en: 'Mini SOC Home Lab (Wazuh SIEM)'
         },
-        badge: 'Wazuh • Ubuntu • Hydra',
-        year: '2026',
-        tags: ['Wazuh SIEM', 'SOC', 'Blue Team', 'SSH', 'Hydra'],
-        content: {
+        hook: {
+          fr: 'Détection temps réel d’attaques brute-force SSH simulées avec Hydra sur agent Ubuntu.',
+          en: 'Real-time detection of controlled Hydra SSH brute-force attacks on an Ubuntu agent.'
+        },
+        cardTags: ['Wazuh SIEM', 'Ubuntu', 'Blue Team'],
+        tags: ['Wazuh SIEM', 'Ubuntu', 'Blue Team', 'SSH', 'Hydra'],
+        caseStudy: {
           fr: {
-            context:
-              'Mise en place d’un environnement SOC miniature afin de pratiquer la détection d’intrusions et l’analyse de logs en conditions réalistes.',
-            architecture:
-              'Serveur Wazuh SIEM centralisant la télémétrie d’un agent déployé sur une machine cible Ubuntu Server, avec tableaux de bord d’alertes et règles de corrélation.',
-            security:
-              'Simulation contrôlée d’attaques par force brute SSH via Hydra pour valider le déclenchement des règles Wazuh, l’identification de l’IP source et l’escalade de sévérité.',
-            takeaways:
-              'Compréhension concrète du cycle de détection Blue Team : collecte d’événements, parsing des logs auth.log, corrélation et triage d’alertes.'
+            problem:
+              'Comprendre concrètement le fonctionnement d’un SOC (ingestion de logs, corrélation, escalade de sévérité) au-delà de la théorie.',
+            action:
+              'Déploiement d’un serveur Wazuh SIEM centralisant la télémétrie d’un agent Ubuntu, suivi de simulations brute-force SSH contrôlées avec Hydra.',
+            result:
+              'Validation de la chaîne complète de détection Blue Team : parsing auth.log, déclenchement des règles, identification IP source et triage d’alertes.'
           },
           en: {
-            context:
-              'Built a miniature SOC environment to practice intrusion detection, log analysis, and alert triage under realistic attack conditions.',
-            architecture:
-              'Central Wazuh SIEM server ingesting telemetry from a Wazuh agent installed on a target Ubuntu Server VM, with custom rule monitoring.',
-            security:
-              'Simulated controlled SSH brute-force attacks using Hydra to verify Wazuh rule triggering, source IP attribution, and alert severity escalation.',
-            takeaways:
-              'Practical Blue Team detection workflow: log ingestion, auth.log decoding, rule correlation, and incident triage.'
+            problem:
+              'Move beyond theory to practice end-to-end SOC operations: log collection, decoding, rule correlation, and alert triage.',
+            action:
+              'Deployed a central Wazuh SIEM server monitoring an Ubuntu agent, then ran controlled SSH brute-force simulations using Hydra.',
+            result:
+              'Verified the full Blue Team detection pipeline: auth.log ingestion, alert escalation, source IP attribution, and incident triage.'
           }
         }
       },
       {
         id: 'active-directory',
+        year: '2025',
+        visual: { code: 'AD DS · GPO · DNS', sub: 'WINDOWS SERVER', accent: 'sysadmin' },
+        roles: ['sysadmin', 'cyber'],
+        roleOrder: { devsecops: 4, cyber: 4, sysadmin: 2 },
         title: {
           fr: 'Active Directory sous Windows Server',
           en: 'Active Directory on Windows Server'
         },
-        badge: 'AD DS • GPO • RBAC',
-        year: '2025',
-        tags: ['Windows Server', 'Active Directory', 'IAM', 'Access Control'],
-        content: {
+        hook: {
+          fr: 'Annuaire centralisé, Unités d’Organisation, groupes de sécurité et contrôle d’accès moindre privilège.',
+          en: 'Centralized domain controller, OUs, security groups, and least-privilege access control.'
+        },
+        cardTags: ['Active Directory', 'Windows Server', 'IAM'],
+        tags: ['Active Directory', 'Windows Server', 'IAM', 'RBAC'],
+        caseStudy: {
           fr: {
-            context:
-              'Déploiement d’un annuaire d’entreprise complet sous Windows Server pour gérer centralement les identités, postes et droits d’accès.',
-            architecture:
-              'Contrôleur de domaine Active Directory (AD DS), DNS intégré, structuration en Unités d’Organisation (OU), utilisateurs et groupes de sécurité.',
-            security:
-              'Application du principe du moindre privilège via groupes de sécurité, stratégies de mots de passe et contrôle d’accès aux ressources partagées.',
-            takeaways:
-              'Maîtrise des fondamentaux IAM Windows, gestion des identités et compréhension des surfaces d’attaque AD classiques.'
+            problem:
+              'La gestion locale des comptes utilisateurs ne passe pas à l’échelle en entreprise et multiplie les risques de droits excessifs.',
+            action:
+              'Installation d’un contrôleur de domaine AD DS avec DNS intégré, structuration en OU, création des comptes/groupes et politiques d’accès.',
+            result:
+              'Administration centralisée IAM alignée sur le moindre privilège et meilleure compréhension des frontières de sécurité Active Directory.'
           },
           en: {
-            context:
-              'Deployed an enterprise directory infrastructure on Windows Server to centrally manage identities, workstations, and access permissions.',
-            architecture:
-              'Active Directory Domain Services (AD DS) domain controller with integrated DNS, Organizational Units (OUs), user accounts, and security groups.',
-            security:
-              'Enforced least-privilege access control via security groups, password policies, and scoped permissions on shared resources.',
-            takeaways:
-              'Solid foundation in Windows IAM administration, identity lifecycle, and securing Active Directory boundaries.'
+            problem:
+              'Managing local accounts per workstation does not scale and introduces excessive-privilege risks across enterprise networks.',
+            action:
+              'Configured an AD DS domain controller with integrated DNS, organized OUs, security groups, and scoped shared-resource permissions.',
+            result:
+              'Centralized least-privilege IAM administration and stronger practical grasp of Active Directory security boundaries.'
           }
         }
       },
       {
         id: 'mitm-lab',
+        year: '2025',
+        visual: { code: 'KALI · BETTERCAP', sub: 'ARP · DNS LAB', accent: 'cyber' },
+        roles: ['cyber'],
+        roleOrder: { devsecops: 6, cyber: 3, sysadmin: 6 },
         title: {
-          fr: 'Simulation MITM en laboratoire isolé',
+          fr: 'Simulation MITM en Laboratoire Isolé',
           en: 'MITM Simulation in Isolated Lab'
         },
-        badge: 'Kali • Bettercap • ARP/DNS',
-        year: '2025',
-        tags: ['Kali Linux', 'Bettercap', 'ARP Spoofing', 'DNS Spoofing'],
-        content: {
+        hook: {
+          fr: 'Analyse pratique de l’empoisonnement ARP/DNS et des contre-mesures (DAI, DNSSEC, HTTPS).',
+          en: 'Hands-on ARP/DNS spoofing analysis in an isolated lab with defensive countermeasures.'
+        },
+        cardTags: ['Kali Linux', 'Bettercap', 'MITM'],
+        tags: ['Kali Linux', 'Bettercap', 'MITM', 'Security'],
+        caseStudy: {
           fr: {
-            context:
-              'Étude pratique des attaques de type Man-in-the-Middle sur réseau local afin de comprendre comment le trafic non chiffré peut être intercepté et comment s’en protéger.',
-            architecture:
-              'Réseau virtuel isolé (host-only/internal) reliant une machine attaquante Kali Linux et une machine victime Windows.',
-            security:
-              'Exécution d’empoisonnement ARP et DNS spoofing avec Bettercap dans un périmètre strictement isolé, suivie de l’analyse des contre-mesures (DAI, DNSSEC, HTTPS/HSTS).',
-            takeaways:
-              'Compréhension approfondie des failles de couche 2/3, de la nécessité du chiffrement de bout en bout et de la détection d’anomalies ARP.'
+            problem:
+              'Visualiser concrètement comment le trafic local non chiffré peut être intercepté et redirigé en couche 2/3.',
+            action:
+              'Mise en place d’un réseau virtuel strictement isolé (Kali Linux + Windows VM) et exécution contrôlée de scénarios ARP/DNS spoofing via Bettercap.',
+            result:
+              'Maîtrise des mécanismes d’attaque MITM et évaluation des défenses associées : Dynamic ARP Inspection (DAI), DNSSEC et TLS/HSTS.'
           },
           en: {
-            context:
-              'Hands-on study of local network Man-in-the-Middle attacks to understand how unencrypted traffic can be intercepted and how to defend against it.',
-            architecture:
-              'Strictly isolated virtual network connecting a Kali Linux attacker VM and a Windows victim VM.',
-            security:
-              'Executed ARP poisoning and DNS spoofing with Bettercap inside the isolated lab, followed by evaluating countermeasures (DAI, DNSSEC, HTTPS/HSTS).',
-            takeaways:
-              'Deep understanding of Layer 2/3 spoofing mechanics, why end-to-end TLS matters, and how to detect ARP anomalies.'
+            problem:
+              'Understand first-hand how unencrypted local network traffic can be intercepted and redirected at Layers 2 and 3.',
+            action:
+              'Built a strictly isolated virtual network (Kali Linux + Windows VM) and executed controlled ARP/DNS spoofing tests with Bettercap.',
+            result:
+              'Deep comprehension of spoofing mechanics and practical evaluation of countermeasures: DAI, DNSSEC, and HTTPS/HSTS.'
           }
         }
       },
       {
         id: 'secure-network-lab',
-        title: {
-          fr: 'Architecture Réseau Sécurisée (Multi-VLAN)',
-          en: 'Secure Network Architecture Lab'
-        },
-        badge: 'VLAN • OSPF • HTTPS/SFTP',
         year: '2025',
-        tags: ['Multi-VLAN', 'OSPF', 'DNS', 'DHCP', 'SFTP'],
-        content: {
+        visual: { code: 'VLAN · OSPF · SFTP', sub: 'SEGMENTATION', accent: 'sysadmin' },
+        roles: ['sysadmin', 'devsecops'],
+        roleOrder: { devsecops: 5, cyber: 5, sysadmin: 2 },
+        title: {
+          fr: 'Architecture Réseau Sécurisée Multi-VLAN',
+          en: 'Secure Multi-VLAN Network Lab'
+        },
+        hook: {
+          fr: 'Topologie d’entreprise segmentée avec routage OSPF et services chiffrés (HTTPS, DNS, DHCP, SFTP).',
+          en: 'Segmented enterprise topology with OSPF routing and encrypted core services (HTTPS, DNS, DHCP, SFTP).'
+        },
+        cardTags: ['VLAN', 'OSPF', 'Network'],
+        tags: ['VLAN', 'OSPF', 'Network', 'SFTP', 'Security'],
+        caseStudy: {
           fr: {
-            context:
-              'Conception et simulation d’une infrastructure réseau d’entreprise segmentée reliant plusieurs services critiques avec routage dynamique.',
-            architecture:
-              'Topologie multi-VLAN avec routage inter-VLAN, protocole OSPF et déploiement de services réseau essentiels (HTTPS, DNS, DHCP, SFTP).',
-            security:
-              'Segmentation logique par VLAN pour cloisonner les flux, remplacement des protocoles en clair par HTTPS et SFTP, et contrôle des routes OSPF.',
-            takeaways:
-              'Capacité à concevoir une architecture réseau segmentée de bout en bout en intégrant la sécurité dès la conception.'
+            problem:
+              'Un réseau plat expose tous les services critiques en cas de compromission d’un seul poste.',
+            action:
+              'Conception d’une topologie multi-VLAN avec routage dynamique OSPF, services DNS/DHCP et migration vers HTTPS/SFTP.',
+            result:
+              'Cloisonnement logique des flux entre segments et suppression des protocoles de transfert en clair.'
           },
           en: {
-            context:
-              'Designed and simulated a segmented enterprise network infrastructure connecting multiple core services with dynamic routing.',
-            architecture:
-              'Multi-VLAN topology with inter-VLAN routing, OSPF dynamic routing, and core infrastructure services (HTTPS, DNS, DHCP, SFTP).',
-            security:
-              'Logical network segmentation via VLANs to isolate traffic, encrypted service protocols (HTTPS, SFTP) instead of cleartext alternatives.',
-            takeaways:
-              'Ability to architect segmented networks end-to-end with security-by-design principles.'
+            problem:
+              'A flat network exposes every critical service laterally if a single endpoint is compromised.',
+            action:
+              'Designed a multi-VLAN topology with OSPF dynamic routing, core DNS/DHCP services, and encrypted HTTPS/SFTP protocols.',
+            result:
+              'Logical traffic isolation across segments and elimination of cleartext management/transfer protocols.'
           }
         }
       }
@@ -418,19 +500,19 @@ spec:
       en: 'DevSecOps Posture & CI/CD Pipeline'
     },
     subtitle: {
-      fr: 'Chaque modification du code ou de l’infrastructure est conçue pour passer par une chaîne de contrôle automatisée avant déploiement.',
-      en: 'Every code or infrastructure change is designed to pass through an automated security verification pipeline before deployment.'
+      fr: 'Chaque push sur main exécute 5 contrôles automatisés avant tout déploiement.',
+      en: 'Every push to main runs 5 automated security and build verification jobs.'
     },
     workflowUrl:
       'https://github.com/MM123FS/devsecops-portfolio/actions/workflows/devsecops.yml',
     pipelineStages: [
       {
         name: 'Gitleaks',
-        type: 'Secret Scanning',
+        type: 'Secret Scan',
         status: 'Active CI',
         desc: {
-          fr: 'Détection de clés API, tokens et secrets dans l’historique Git avant tout build.',
-          en: 'Scans Git commits and history for leaked API keys, tokens, and credentials.'
+          fr: 'Scanne tout l’historique Git (fetch-depth: 0) avec masquage --redact.',
+          en: 'Scans full Git history (fetch-depth: 0) with --redact log masking.'
         }
       },
       {
@@ -438,17 +520,17 @@ spec:
         type: 'SAST',
         status: 'Active CI',
         desc: {
-          fr: 'Analyse statique du code JavaScript/React pour prévenir XSS, injections et mauvaises pratiques.',
-          en: 'Static application security testing on JS/React code to catch XSS and unsafe patterns.'
+          fr: 'Analyse statique React/JS (p/javascript, p/react, p/security-audit).',
+          en: 'Static analysis on React/JS (p/javascript, p/react, p/security-audit).'
         }
       },
       {
         name: 'Trivy',
-        type: 'IaC & Container',
+        type: 'SCA / IaC / Image',
         status: 'Active CI',
         desc: {
-          fr: 'Scan des manifestes Terraform, Kubernetes, du Dockerfile et de l’image finale contre les CVE.',
-          en: 'Scans Terraform, Kubernetes manifests, Dockerfile, and built container images for CVEs & misconfigs.'
+          fr: 'Vérifie lockfiles, Dockerfile, Terraform, k8s YAML et l’image finale.',
+          en: 'Scans lockfiles, Dockerfile, Terraform, k8s YAML, and built image.'
         }
       },
       {
@@ -456,79 +538,59 @@ spec:
         type: 'DAST',
         status: 'Active CI',
         desc: {
-          fr: 'Test dynamique automatisé (Baseline Scan) contre le conteneur Nginx durci.',
-          en: 'Automated Dynamic Application Security Testing (Baseline Scan) against the hardened Nginx container.'
+          fr: 'Baseline scan contre le conteneur Nginx durci (0 FAIL, 65 PASS).',
+          en: 'Baseline scan against the hardened Nginx container (0 FAIL, 65 PASS).'
         }
       }
     ],
-    badgesNote: {
-      fr: 'Pipeline GitHub Actions actif sur chaque push vers main (aucune image externe chargée par le navigateur pour préserver une CSP stricte). Cliquez sur un contrôle pour inspecter les exécutions en direct.',
-      en: 'Live GitHub Actions pipeline running on every push to main (no external badge images loaded in the browser to keep CSP strict). Click any check to view live workflow runs.'
-    },
     headers: [
       {
         name: 'Content-Security-Policy',
         value:
-          "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+          "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
         purpose: {
-          fr: 'CSP stricte sans unsafe-inline : bloque XSS, scripts tiers et intégration en iframe.',
-          en: 'Strict CSP with no unsafe-inline: blocks XSS, third-party scripts, and framing.'
-        }
-      },
-      {
-        name: 'Strict-Transport-Security',
-        value: 'max-age=31536000; includeSubDomains',
-        purpose: {
-          fr: 'Impose HTTPS auprès du navigateur pour prévenir le downgrade SSL.',
-          en: 'Enforces HTTPS connections to prevent protocol downgrade attacks.'
+          fr: 'Bloque scripts tiers (XSS), polices externes et intégration iframe.',
+          en: 'Blocks third-party scripts (XSS), external fonts, and framing.'
         }
       },
       {
         name: 'X-Frame-Options',
         value: 'DENY',
         purpose: {
-          fr: 'Empêche le clickjacking en interdisant l’affichage dans une frame.',
-          en: 'Prevents clickjacking by disallowing framing.'
+          fr: 'Empêche le clickjacking.',
+          en: 'Prevents clickjacking.'
         }
       },
       {
         name: 'X-Content-Type-Options',
         value: 'nosniff',
         purpose: {
-          fr: 'Empêche le navigateur d’interpréter un fichier sous un autre type MIME.',
-          en: 'Stops MIME-type sniffing attacks.'
+          fr: 'Empêche le sniffing MIME.',
+          en: 'Prevents MIME-type sniffing.'
         }
       },
       {
         name: 'Referrer-Policy',
         value: 'strict-origin-when-cross-origin',
         purpose: {
-          fr: 'Limite les informations d’URL transmises lors de la navigation externe.',
-          en: 'Restricts referrer URL leakage on cross-origin navigation.'
+          fr: 'Limite les fuites d’URL externes.',
+          en: 'Limits cross-origin URL leakage.'
         }
       },
       {
         name: 'Permissions-Policy',
         value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
         purpose: {
-          fr: 'Désactive les API navigateur inutilisées par le portfolio.',
-          en: 'Disables browser hardware/API capabilities not used by this site.'
+          fr: 'Désactive les API navigateur inutilisées.',
+          en: 'Disables unused browser APIs.'
         }
       },
       {
-        name: 'Cross-Origin-Opener-Policy',
-        value: 'same-origin',
+        name: 'Strict-Transport-Security',
+        value: 'max-age=31536000; includeSubDomains',
         purpose: {
-          fr: 'Isole le contexte de navigation contre les attaques inter-origines.',
-          en: 'Isolates the browsing context group from cross-origin documents.'
-        }
-      },
-      {
-        name: 'Cross-Origin-Resource-Policy',
-        value: 'same-origin',
-        purpose: {
-          fr: 'Empêche les sites tiers de charger directement les ressources statiques.',
-          en: 'Prevents cross-origin sites from embedding static resources.'
+          fr: 'Force HTTPS dès qu’un domaine TLS est en frontal.',
+          en: 'Enforces HTTPS once TLS terminates in front.'
         }
       }
     ]
@@ -536,76 +598,75 @@ spec:
 
   experience: {
     title: {
-      fr: 'Expériences & Formation',
-      en: 'Experience & Education'
+      fr: 'Formation & Parcours',
+      en: 'Education & Experience'
     },
-    workLabel: { fr: 'Expériences Professionnelles', en: 'Professional Experience' },
-    eduLabel: { fr: 'Formation Académique', en: 'Education' },
-    work: [
+    subtitle: {
+      fr: 'Une progression structurée entre fondamentaux ingénieur, sécurité applicative et infrastructure.',
+      en: 'A structured progression from engineering fundamentals to application security and infrastructure.'
+    },
+    timeline: [
       {
-        role: {
+        type: 'edu',
+        period: '2026 – Présent',
+        periodEn: '2026 – Present',
+        title: {
+          fr: 'Cycle Ingénieur — Spécialisation Cybersécurité (Bac+4)',
+          en: 'Engineering Degree — Cybersecurity Specialization (Bac+4)'
+        },
+        org: 'ISEN Méditerranée — Toulon, France',
+        details: {
+          fr: 'Cours clés : sécurité réseau, systèmes Linux/Windows, cryptographie, gouvernance & projets DevSecOps.',
+          en: 'Key coursework: network security, Linux/Windows systems, cryptography, governance & DevSecOps labs.'
+        },
+        badges: ['Cybersécurité', 'DevSecOps', 'Bac+4']
+      },
+      {
+        type: 'work',
+        period: 'Juin – Juil. 2026',
+        periodEn: 'June – July 2026',
+        title: {
           fr: 'Stage Sécurité Applicative',
           en: 'Application Security Intern'
         },
         org: 'Tribunal de 1ère Instance de Fès',
-        period: { fr: 'Juin – Juillet 2026', en: 'June – July 2026' },
-        highlights: {
-          fr: [
-            'Conception d’une application web dédiée aux peines alternatives en remplacement de processus papier/Excel.',
-            'Modélisation de base de données MySQL et implémentation d’un contrôle d’accès par rôles (RBAC).',
-            'Durcissement applicatif aligné OWASP Top 10 et automatisation CI/CD via GitHub Actions.'
-          ],
-          en: [
-            'Built a web application for alternative sentencing management, replacing manual Excel and paper workflows.',
-            'Designed the MySQL database schema and implemented Role-Based Access Control (RBAC).',
-            'Applied OWASP Top 10 security hardening and set up CI/CD automation with GitHub Actions.'
-          ]
-        }
+        details: {
+          fr: 'Application web pour les peines alternatives (remplacement papier/Excel), base MySQL, RBAC, durcissement OWASP Top 10 et CI/CD GitHub Actions.',
+          en: 'Built an alternative-sentencing web app replacing Excel/paper workflows, MySQL schema, RBAC, OWASP Top 10 hardening, and GitHub Actions CI/CD.'
+        },
+        badges: ['OWASP Top 10', 'RBAC', 'GitHub Actions']
       },
       {
-        role: {
+        type: 'work',
+        period: 'Juil. – Août 2025',
+        periodEn: 'July – Aug. 2025',
+        title: {
           fr: 'Stage Support IT & Réseaux',
           en: 'IT Support & Networking Intern'
         },
         org: 'Groupe Al Omrane',
-        period: { fr: 'Juillet – Août 2025', en: 'July – August 2025' },
-        highlights: {
-          fr: [
-            'Support informatique de niveau 1 (L1) auprès des utilisateurs et diagnostic matériel/logiciel.',
-            'Simulation d’architecture réseau d’entreprise sous Cisco Packet Tracer.'
-          ],
-          en: [
-            'Delivered Level 1 (L1) IT support and hardware/software troubleshooting for staff.',
-            'Simulated enterprise network architecture topologies in Cisco Packet Tracer.'
-          ]
-        }
-      }
-    ],
-    education: [
-      {
-        degree: {
-          fr: 'Cycle Ingénieur — Spécialisation Cybersécurité (Bac+4)',
-          en: 'Engineering Degree — Cybersecurity Specialization (Bac+4)'
+        details: {
+          fr: 'Support informatique L1 auprès des équipes et simulation d’architecture réseau d’entreprise sous Cisco Packet Tracer.',
+          en: 'Delivered L1 IT support for staff and simulated enterprise network architectures in Cisco Packet Tracer.'
         },
-        school: 'ISEN Méditerranée — Toulon, France',
-        period: { fr: '2026 – Présent', en: '2026 – Present' }
+        badges: ['Support L1', 'Packet Tracer', 'Réseaux']
       },
       {
-        degree: {
+        type: 'edu',
+        period: '2023 – 2026',
+        periodEn: '2023 – 2026',
+        title: {
           fr: 'Tronc Commun & Classe Préparatoire Intégrée',
           en: 'Core Engineering & Integrated Preparatory Cycle'
         },
-        school: 'Université Internationale de Rabat',
-        period: '2023 – 2026'
+        org: 'Université Internationale de Rabat',
+        details: {
+          fr: 'Algorithmique, programmation, bases de données, architecture des ordinateurs, mathématiques appliquées et réseaux.',
+          en: 'Algorithms, software engineering, databases, computer architecture, applied mathematics, and networking fundamentals.'
+        },
+        badges: ['Prépa intégrée', 'Algo & BDD', 'Systèmes']
       }
-    ]
-  },
-
-  certifications: {
-    title: {
-      fr: 'Certifications & Langues',
-      en: 'Certifications & Languages'
-    },
+    ],
     certs: [
       {
         name: 'Introduction to Next-Generation Firewall (NGFW)',

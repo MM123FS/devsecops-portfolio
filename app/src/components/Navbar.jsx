@@ -8,9 +8,9 @@ export default function Navbar({ lang, setLang, theme, setTheme }) {
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#top" className="brand" aria-label="Mohammed Mouhssine Home">
-          <Shield size={18} className="brand-mono" />
+          <Shield size={17} className="heading-icon-accent" />
           <span>mohammed.mouhssine</span>
-          <span className="brand-mono">~/secops</span>
+          <span className="brand-accent">~/secops</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary navigation">
@@ -18,7 +18,6 @@ export default function Navbar({ lang, setLang, theme, setTheme }) {
           <a href="#projects">{labels.projects}</a>
           <a href="#security">{labels.security}</a>
           <a href="#experience">{labels.experience}</a>
-          <a href="#certifications">{labels.certifications}</a>
         </nav>
 
         <div className="nav-controls">
@@ -28,7 +27,7 @@ export default function Navbar({ lang, setLang, theme, setTheme }) {
             onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')}
             aria-label="Toggle language"
           >
-            <Languages size={15} />
+            <Languages size={14} />
             <span>{lang.toUpperCase()}</span>
           </button>
 
@@ -38,7 +37,7 @@ export default function Navbar({ lang, setLang, theme, setTheme }) {
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             aria-label="Toggle color theme"
           >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
           </button>
         </div>
       </div>

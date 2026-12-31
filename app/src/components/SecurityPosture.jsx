@@ -35,15 +35,11 @@ export default function SecurityPosture({ lang }) {
           ))}
         </div>
 
-        <p className="section-subtitle security-note">
-          {securityPosture.badgesNote[lang]}
-        </p>
-
         <h3 className="col-heading">
-          <ShieldCheck size={18} className="heading-icon-success" />
+          <ShieldCheck size={17} className="heading-icon-success" />
           {lang === 'fr'
-            ? 'En-têtes de sécurité HTTP appliqués (Nginx / Ingress)'
-            : 'Enforced HTTP Security Headers (Nginx / Ingress)'}
+            ? 'En-têtes de sécurité HTTP appliqués (Nginx)'
+            : 'Enforced HTTP Security Headers (Nginx)'}
         </h3>
 
         <div className="headers-table-wrap">
