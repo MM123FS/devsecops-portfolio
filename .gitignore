@@ -25,3 +25,7 @@ crash.log
 Thumbs.db
 .vscode/
 .idea/
+
+# Keep local docs/notes private (only root README.md is tracked)
+*.md
+!/README.md
