@@ -1,0 +1,26 @@
+{
+    email mohammedmouhssine95@gmail.com
+    servers {
+        protocols h1 h2
+    }
+}
+
+mohammed-mouhssine.duckdns.org {
+    # Enforce modern TLS only (disable TLS 1.0 / 1.1)
+    tls {
+        protocols tls1.2 tls1.3
+    }
+
+    # Hide proxy identity header
+    header {
+        -Server
+        -Via
+    }
+
+    # Reverse proxy privately to the non-root hardened Nginx container
+    reverse_proxy portfolio-web:8080 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}
