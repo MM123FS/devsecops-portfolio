@@ -4,16 +4,12 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TechStackSection from './components/TechStackSection';
 import FormationsSection from './components/FormationsSection';
+import InternshipsSection from './components/InternshipsSection';
 import CvSection from './components/CvSection';
 import ProjectsSection from './components/ProjectsSection';
 import BtsSection from './components/BtsSection';
 import Footer from './components/Footer';
-import { portfolioData, ROLE_IDS } from './data/portfolioData';
-
-function readInitialRole() {
-  const raw = new URLSearchParams(window.location.search).get('role');
-  return ROLE_IDS.includes(raw) ? raw : 'devsecops';
-}
+import { portfolioData } from './data/portfolioData';
 
 function readInitialTech() {
   return new URLSearchParams(window.location.search).get('tech') || '';
@@ -21,7 +17,6 @@ function readInitialTech() {
 
 export default function App() {
   const [lang, setLang] = useState('fr');
-  const [role, setRole] = useState(readInitialRole);
   const [selectedTech, setSelectedTech] = useState(readInitialTech);
   const [activeSection, setActiveSection] = useState('hero');
   const [theme, setTheme] = useState(() => {
@@ -35,16 +30,16 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-role', role);
+    document.documentElement.setAttribute('data-role', 'devsecops');
     const url = new URL(window.location.href);
-    url.searchParams.set('role', role);
+    url.searchParams.delete('role');
     if (selectedTech) {
       url.searchParams.set('tech', selectedTech);
     } else {
       url.searchParams.delete('tech');
     }
     window.history.replaceState({}, '', url.toString());
-  }, [role, selectedTech]);
+  }, [selectedTech]);
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
@@ -79,17 +74,18 @@ export default function App() {
         activeSection={activeSection}
       />
       <main>
-        <Hero lang={lang} role={role} setRole={setRole} />
+        <Hero lang={lang} />
         <TechStackSection
           lang={lang}
           selectedTech={selectedTech}
           onSelectTech={setSelectedTech}
         />
         <FormationsSection lang={lang} />
+        <InternshipsSection lang={lang} />
         <CvSection lang={lang} />
         <ProjectsSection
           lang={lang}
-          role={role}
+          role="devsecops"
           selectedTech={selectedTech}
           onClearTech={() => setSelectedTech('')}
         />

@@ -6,7 +6,8 @@ import BrandLogo from './BrandLogo';
 
 export default function FormationsSection({ lang }) {
   const { formations } = portfolioData;
-  const [openId, setOpenId] = useState(formations.items[0].id);
+  const eduItems = formations.items.filter((it) => it.kind === 'edu');
+  const [openId, setOpenId] = useState(eduItems[0]?.id || '');
 
   return (
     <section id="formations" className="section">
@@ -19,14 +20,11 @@ export default function FormationsSection({ lang }) {
 
         <div className="formations-layout">
           <div className="timeline">
-            {formations.items.map((item) => {
+            {eduItems.map((item) => {
               const isOpen = openId === item.id;
               return (
                 <article key={item.id} className="timeline-card">
-                  <span
-                    className={`timeline-dot ${item.kind === 'edu' ? 'edu' : ''}`}
-                    aria-hidden="true"
-                  />
+                  <span className="timeline-dot edu" aria-hidden="true" />
                   <button
                     type="button"
                     className="timeline-btn"

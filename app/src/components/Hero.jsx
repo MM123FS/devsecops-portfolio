@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
 import { Mail, Github, Linkedin, MapPin, ShieldCheck } from 'lucide-react';
 import profilePhoto from '../assets/profile.jpg';
-import { portfolioData, ROLE_IDS } from '../data/portfolioData';
+import { portfolioData } from '../data/portfolioData';
 
 const SPRING = { type: 'spring', stiffness: 320, damping: 32 };
 
-export default function Hero({ lang, role, setRole }) {
-  const { profile, roles } = portfolioData;
+export default function Hero({ lang }) {
+  const { profile } = portfolioData;
 
   return (
     <section id="hero" className="hero">
@@ -37,32 +37,6 @@ export default function Hero({ lang, role, setRole }) {
 
             {/* Single unified personal description */}
             <p className="hero-bio">{profile.bio[lang]}</p>
-
-            {/* Subtle accent + project ordering lens */}
-            <div className="role-switcher" role="tablist" aria-label="Role filter">
-              {ROLE_IDS.map((id) => {
-                const isActive = id === role;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`role-btn ${isActive ? 'active' : ''}`}
-                    onClick={() => setRole(id)}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="hero-role-pill"
-                        className="role-pill"
-                        transition={SPRING}
-                      />
-                    )}
-                    <span>{roles[id].label[lang]}</span>
-                  </button>
-                );
-              })}
-            </div>
 
             {/* Prominent Social Links (Accessible) */}
             <div className="social-bar" aria-label="Social links">

@@ -34,7 +34,7 @@ export default function ProjectsSection({
     <section id="projects" className="section">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">05 / Projects</div>
+          <div className="section-eyebrow">06 / Projects</div>
           <h2 className="section-title">{projects.title[lang]}</h2>
           <p className="section-subtitle">{projects.subtitle[lang]}</p>
         </div>

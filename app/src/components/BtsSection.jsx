@@ -24,7 +24,7 @@ export default function BtsSection({ lang }) {
     <section id="bts" className="section">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">06 / Backend Infra & Security</div>
+          <div className="section-eyebrow">07 / Backend Infra & Security</div>
           <h2 className="section-title">{bts.title[lang]}</h2>
           <p className="section-subtitle">{bts.subtitle[lang]}</p>
         </div>

@@ -52,6 +52,7 @@ export const portfolioData = {
     { id: 'hero', fr: 'Accueil', en: 'Home' },
     { id: 'stack', fr: 'Stack', en: 'Stack' },
     { id: 'formations', fr: 'Formations', en: 'Education' },
+    { id: 'internships', fr: 'Stages', en: 'Internships' },
     { id: 'cv', fr: 'CV', en: 'Resume' },
     { id: 'projects', fr: 'Projets', en: 'Projects' },
     { id: 'bts', fr: 'Infra', en: 'Infra' }
@@ -545,12 +546,12 @@ bettercap> arp.spoof on   # isolated lab only`,
         id: 'siem',
         step: '05',
         title: 'Wazuh SIEM (Private)',
-        sub: 'Loopback only · SSH tunnel',
+        sub: 'Internal only · SSH tunnel',
         detail: {
-          fr: 'Logs Nginx JSON, SSH et Fail2ban montés en lecture seule (:ro). Règles perso 100101–100105 mappées MITRE ATT&CK. Dashboard invisible sur Internet (tunnel SSH uniquement).',
-          en: 'Nginx JSON, SSH, and Fail2ban logs bind-mounted read-only (:ro). Custom rules 100101–100105 mapped to MITRE ATT&CK. Dashboard hidden behind SSH tunnel only.'
+          fr: 'Logs Nginx JSON, SSH et Fail2ban montés en lecture seule (:ro). Règles perso 100101–100105 mappées MITRE ATT&CK. Dashboard strictement privé et invisible depuis Internet (aucun port exposé).',
+          en: 'Nginx JSON, SSH, and Fail2ban logs bind-mounted read-only (:ro). Custom rules 100101–100105 mapped to MITRE ATT&CK. Dashboard is strictly private and unreachable from the Internet (no exposed ports).'
         },
-        command: 'ssh -L <LOCAL_PORT>:127.0.0.1:<DASHBOARD_PORT> <user>@<VPS_PUBLIC_IP>'
+        command: 'docker ps --filter name=wazuh --format "{{.Names}}: {{.Status}}"'
       }
     ],
     workflowUrl:

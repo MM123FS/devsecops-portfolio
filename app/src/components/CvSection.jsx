@@ -21,7 +21,7 @@ export default function CvSection({ lang }) {
     <section id="cv" className="section">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">04 / Resume & Credentials</div>
+          <div className="section-eyebrow">05 / Resume & Credentials</div>
           <h2 className="section-title">{cvSection.title[lang]}</h2>
           <p className="section-subtitle">{cvSection.subtitle[lang]}</p>
         </div>
