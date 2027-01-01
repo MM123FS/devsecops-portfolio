@@ -4,13 +4,18 @@ metadata:
   name: portfolio-web
   namespace: portfolio
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - mohammed-mouhssine.duckdns.org
+      secretName: portfolio-tls
   rules:
-    # Matches direct requests to http://<VPS_PUBLIC_IP> (add `host: yourdomain.com`
-    # once you attach a domain name / HTTPS / Cloudflare Tunnel)
-    - http:
+    - host: mohammed-mouhssine.duckdns.org
+      http:
         paths:
           - path: /
             pathType: Prefix
