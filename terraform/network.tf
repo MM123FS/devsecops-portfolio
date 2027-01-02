@@ -166,11 +166,11 @@ resource "oci_core_network_security_group_security_rule" "egress_http" {
 }
 
 resource "oci_core_subnet" "portfolio_subnet" {
-  compartment_id    = var.compartment_ocid
-  vcn_id            = oci_core_vcn.portfolio_vcn.id
-  cidr_block        = var.subnet_cidr
-  display_name      = "portfolio-public-subnet"
-  dns_label         = "public"
-  route_table_id    = oci_core_route_table.portfolio_rt.id
+  compartment_id             = var.compartment_ocid
+  vcn_id                     = oci_core_vcn.portfolio_vcn.id
+  cidr_block                 = var.subnet_cidr
+  display_name               = "portfolio-public-subnet"
+  dns_label                  = "public"
+  route_table_id             = oci_core_route_table.portfolio_rt.id
   prohibit_public_ip_on_vnic = false
 }
