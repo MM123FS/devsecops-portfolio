@@ -287,12 +287,12 @@ X-Frame-Options: DENY
           en: 'Prove real DevSecOps engineering skills beyond a flat static resume.'
         },
         outcome: {
-          fr: 'VPS Linux durci, conteneur non-root (UID 101), CI/CD 5/5 verte (0 FAIL ZAP) et Wazuh SIEM privé.',
-          en: 'Hardened Linux VPS, non-root Nginx (UID 101), 5/5 green CI/CD (0 ZAP FAILs), private Wazuh SIEM.'
+          fr: 'Cluster k3s + Traefik & cert-manager (HTTPS auto), conteneur non-root (UID 101), CI/CD 5/5 verte, Terraform GitOps et Wazuh SIEM privé.',
+          en: 'Live k3s + Traefik & cert-manager (auto HTTPS), non-root Nginx (UID 101), 5/5 green CI/CD, GitOps Terraform, and private Wazuh SIEM.'
         },
         details: {
-          fr: 'Build multi-stage (Node → nginx-unprivileged), read-only FS, cap_drop ALL, Terraform IaC default-deny, manifestes k3s (PSA restricted, zéro egress), Fail2ban et règles Wazuh MITRE ATT&CK derrière tunnel SSH.',
-          en: 'Multi-stage build (Node → nginx-unprivileged), read-only FS, cap_drop ALL, default-deny Terraform IaC, hardened k3s manifests (PSA restricted, zero egress), Fail2ban, and MITRE-mapped Wazuh rules over SSH tunnel.'
+          fr: 'Build multi-stage (Node → nginx-unprivileged), read-only FS, cap_drop ALL, k3s (PSA restricted, NetworkPolicy zéro egress, Traefik + cert-manager Let’s Encrypt), pipeline Terraform avec state distant, Fail2ban et règles Wazuh MITRE ATT&CK privées.',
+          en: 'Multi-stage build (Node → nginx-unprivileged), read-only FS, cap_drop ALL, k3s (PSA restricted, zero-egress NetworkPolicy, Traefik + cert-manager Let’s Encrypt), remote-state Terraform pipeline, Fail2ban, and private MITRE-mapped Wazuh rules.'
         }
       },
       {
@@ -504,8 +504,8 @@ bettercap> arp.spoof on   # isolated lab only`,
         title: 'Cloud Perimeter (IaC)',
         sub: 'Default-deny NSG · Terraform',
         detail: {
-          fr: 'Pare-feu cloud défini en Terraform (terraform/network.tf). Accès SSH restreint à admin_cidr (refuse 0.0.0.0/0). Services internes d’administration et SIEM fermés à Internet.',
-          en: 'Cloud firewall defined in Terraform (terraform/network.tf). SSH access restricted to admin_cidr (rejects 0.0.0.0/0). All internal admin and SIEM services remain closed to the Internet.'
+          fr: 'Pare-feu cloud défini en Terraform (terraform/network.tf) avec state distant chiffré et pipeline GitHub Actions dédié (fmt, validate, plan). Accès SSH restreint à admin_cidr (refuse 0.0.0.0/0).',
+          en: 'Cloud firewall defined in Terraform (terraform/network.tf) with remote encrypted state and a dedicated GitHub Actions pipeline (fmt, validate, plan). SSH restricted to admin_cidr (rejects 0.0.0.0/0).'
         },
         command: 'terraform fmt -check && terraform validate'
       },
@@ -523,13 +523,13 @@ bettercap> arp.spoof on   # isolated lab only`,
       {
         id: 'docker',
         step: '03',
-        title: 'Hardened Nginx Container',
-        sub: 'Multi-stage · UID 101 · RO FS',
+        title: 'k3s + Traefik + Nginx',
+        sub: 'TLS auto · UID 101 · 0 egress',
         detail: {
-          fr: 'Stage 1 compile Vite puis est supprimé. Stage 2 (nginx-unprivileged) tourne en UID 101, read_only: true, cap_drop: ALL, rate limit 10r/s, 405 sur POST, 404 sur /.env.',
-          en: 'Stage 1 builds Vite and is discarded. Stage 2 (nginx-unprivileged) runs as UID 101, read_only: true, cap_drop: ALL, 10r/s rate limit, 405 on POST, 404 on /.env.'
+          fr: 'Traefik termine HTTPS/TLS via cert-manager (Let’s Encrypt auto-renouvelé) et route vers le pod Nginx non-root (UID 101, read-only FS, cap_drop ALL, PSA restricted, NetworkPolicy zéro egress).',
+          en: 'Traefik terminates HTTPS/TLS via cert-manager (auto-renewed Let’s Encrypt) and routes to the non-root Nginx pod (UID 101, read-only FS, cap_drop ALL, PSA restricted, zero-egress NetworkPolicy).'
         },
-        command: 'docker exec portfolio-web id -u'
+        command: 'sudo k3s kubectl -n portfolio get pods,certificate,networkpolicy'
       },
       {
         id: 'cicd',
@@ -540,7 +540,7 @@ bettercap> arp.spoof on   # isolated lab only`,
           fr: 'Chaque push exécute Gitleaks (historique complet + --redact), Semgrep SAST, npm audit + Vite build, Trivy (FS/IaC/Image), assertions runtime et OWASP ZAP (0 FAIL / 65 PASS).',
           en: 'Every push runs Gitleaks (full history + --redact), Semgrep SAST, npm audit + Vite build, Trivy (FS/IaC/Image), runtime checks, and OWASP ZAP (0 FAIL / 65 PASS).'
         },
-        command: 'curl -sI http://<VPS_PUBLIC_IP>/'
+        command: 'curl -sI https://<portfolio-host>/'
       },
       {
         id: 'siem',

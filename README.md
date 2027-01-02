@@ -27,12 +27,13 @@ Runs on every push and pull request targeting `main`:
 
 ## Deploy
 
-### Option A — Hardened Docker Container + Caddy HTTPS (TLS 1.2 / 1.3)
+### Live Production — Hardened `k3s` Kubernetes (Traefik + `cert-manager` TLS)
 ```bash
-docker compose -f docker/compose.https.yaml up -d --build
+sudo k3s kubectl apply -f k8s/cluster-issuer.yaml
+sudo k3s kubectl apply -k k8s/
 ```
 
-### Option B — Hardened `k3s` Kubernetes
+### Alternative — Standalone Docker Compose
 ```bash
-sudo k3s kubectl apply -k k8s/
+docker compose -f docker/compose.yaml up -d --build
 ```
